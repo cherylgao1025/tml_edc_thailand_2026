@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Thailand Afterglow app icon</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8fdcea"/>
+      <stop offset=".75" stop-color="#fbeccc"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect width="128" height="128" rx="28"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#sky)" d="M0 0h128v128H0z"/>
+    <circle cx="38" cy="42" r="17" fill="#ffd166"/>
+    <path fill="#7fdad3" d="M0 74c22-9 37-9 62 0s46 8 66-1v55H0Z"/>
+    <path fill="#ecd9a8" d="M63 80c14-11 25-16 38-14 10 1 19 5 27 10v20Z"/>
+    <path fill="#2fb5b3" d="M0 92c23-12 42-13 67-6 22 6 38 8 61-1v43H0Z"/>
+    <path fill="#0b7f82" d="M0 109c25-10 48-11 72-3 24 7 40 4 56-3v25H0Z"/>
+    <path fill="#125b52" d="M94 75c-1-16-5-28-13-39l4-4c10 11 15 24 17 44Z"/>
+    <path fill="#125b52" d="M84 36c-8-2-16 0-23 6 3-9 11-14 19-11-3-6-8-10-14-12 9-1 16 3 19 9 5-7 13-9 22-6-8 1-13 5-16 10 10-2 19 3 23 11-8-5-15-6-23-6 5 3 8 9 8 16-5-7-10-12-15-17Z"/>
+  </g>
+</svg>
