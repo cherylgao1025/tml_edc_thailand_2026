@@ -97,6 +97,7 @@ nav,.tabs {background:#f7f9fc}
 <main>
 <section class="pane on" id="p-sch"><nav id="nav"></nav><div id="day"></div></section>
 <section class="pane" id="p-lin"><div id="music"></div><template id="music-template"><style>
+.timetable-image{display:block;width:100%;height:auto;margin:8px auto 0}
 :host{color-scheme:light;--paper:#f7f7f4;--ink:#29323e;--muted:#535f6e;--line:#d7dfe8;--accent:#426182;--blue:#374f69;font:15px 'PingFang TC','Microsoft JhengHei',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}a{color:var(--blue);text-underline-offset:4px}a:hover{color:var(--accent)}:focus-visible{outline:3px solid #ae5638;outline-offset:3px}
 .wrap{max-width:1140px;margin:auto;padding-inline:clamp(16px,4vw,52px)}.top{background:#fffdf8;color:var(--ink);border-bottom:1px solid var(--line)}.bar,.tabs,.head,.day-head,.festival-head,footer,.festival-meta{display:flex;align-items:center;justify-content:space-between;gap:16px}.bar{min-height:63px}.brand{display:flex;align-items:center;gap:10px;font-weight:760;text-decoration:none;color:var(--ink)}.brand:hover{color:var(--accent)}.logo{font:25px Georgia,serif}.top-date,small,.subtext,.set-stage,.set-genre,.todo small,footer{font-size:.9rem;color:var(--muted)}.top-date{color:var(--muted)}.tabs{justify-content:flex-start;gap:clamp(14px,4vw,44px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}.tabs a{display:block;padding:17px 0 13px;text-decoration:none;font-weight:650;border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--accent);color:var(--accent)}#nav-count{font-size:.77rem}
@@ -831,6 +832,12 @@ function musicTabs(show,day,event){
 function favoritesView(){
  const {show,days}=festivalState;
  const day=days[show];
+ if (show === 'tml') {
+   return `<section class="full festival"><div class="head"><h2>我的收藏</h2></div>
+     <div class="card festival-panel">${musicTabs(show,day,festivalInfo[show])}
+       <img class="timetable-image" src="./timetables/tomorrowland-favorites-${day}.jpeg" alt="Tomorrowland 12/${day} 收藏演出時間表" width="864" height="1536">
+     </div></section>`;
+ }
  const picks=festivalRows(show,day).filter(row=>savedSets.has(setKey(show,day,row)));
  const stages=timetableStages(show,picks).filter(stage=>picks.some(row=>(row.stage || '舞台待公布')===stage));
  const conflicts=picks.filter(row=>picks.some(other=>other!==row && overlaps(row,other)));
@@ -903,6 +910,13 @@ function festivalView() {
   const {show, days, stage, genre, query} = festivalState;
   const day = days[show];
   const event = festivalInfo[show];
+  if (show === 'tml') {
+    return `<section class="full festival" aria-labelledby="section-title">
+      <div class="head"><h2 id="section-title">DJ 時間表</h2></div>
+      <div class="card festival-panel">${musicTabs(show,day,event)}
+        <img class="timetable-image" src="./timetables/tomorrowland-${day}.jpeg" alt="Tomorrowland 12/${day} 演出時間表" width="864" height="1536">
+      </div></section>`;
+  }
   const availableStages = timetableStages(show, festivalRows(show,day));
   const options = (values, selection) => values.map(([key,label]) => `<option value="${key}"${selection === key ? ' selected' : ''}>${label}</option>`).join('');
   const results = festivalResults();
