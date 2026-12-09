@@ -231,7 +231,7 @@ function render({focusDay = false, scroll = false} = {}) {
   }
   const deepLink = hash === 'final-night';
   if (scroll || deepLink) {
-    const destination = hash === 'final-night' ? view.querySelector('#day-plan') : document.querySelector('.tabs');
+    const destination = hash === 'final-night' ? view.querySelector('#day-plan') : view;
     destination.scrollIntoView({block:'start'});
     const heading = hash === 'final-night' ? destination : view.querySelector('#section-title');
     heading?.setAttribute('tabindex', '-1');
