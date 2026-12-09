@@ -2,6 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>泰國行 12/10–12/21</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="./app-icon.svg">
 <style>
 :root{--bg:#f6f0e4;--card:#fffdf8;--tx:#12302f;--mut:#667a75;--ac:#0b7f82;--ac2:#1d5c7a;--on:#fff;--bd:#e6dcc6;--warn:#fff3bf;--warnt:#7a5c00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:70px}
@@ -323,7 +324,7 @@ body {background:#f6f0e4}
 
 </style><div id="music-view"></div></template></section>
 <section class="pane" id="p-fl"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z"/></svg> 航班</h2><div class="card wrap"><table id="fls"></table><p class="bag-note"><b>12/21 行李</b>　BKK 領取 → 國泰重新託運 → 直掛 TPE</p></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V5h16v15 M2 20h20 M9 20v-4h6v4 M8 9h2 M14 9h2"/></svg> 住宿</h2><div class="card wrap"><table id="stays"></table></div></section>
-<section class="pane" id="p-bag"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4z m3 8 3 3 7-7"/></svg> 代辦（會自動記住）</h2><p class="trip-status">已完成 · TDAC、手環處理</p><div class="card" id="todo"></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M8 10v7 M16 10v7"/></svg> 行李</h2><div class="card" id="pack"></div></section>
+<section class="pane" id="p-bag"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4z m3 8 3 3 7-7"/></svg> 代辦（會自動記住）</h2><p class="trip-status">已完成 · TDAC、手環處理</p><div class="card" id="todo"></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M8 10v7 M16 10v7"/></svg> 泰國 11 天行李清單｜Tomorrowland＋EDC</h2><div class="card" id="pack"></div></section>
 </main>
 <div class="tabs" id="tabs"><button class="on" data-p="sch"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 3v5 M16 3v5"/></svg></span>行程</button><button data-p="lin"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3 M4 13h4v7H4z M16 13h4v7h-4z"/></svg></span>演出表</button><button data-p="fav"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.5 4.5 1 6.3-5.5-3-5.5 3 1-6.3L3 9.6l6.3-.9z"/></svg></span>收藏</button><button data-p="fl"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z"/></svg></span>航班住宿</button><button data-p="bag"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M8 10v7 M16 10v7"/></svg></span>行李代辦</button></div>
 <script>
@@ -379,10 +380,35 @@ var n=Math.ceil((new Date(2026,11,10)-new Date())/864e5);
 document.getElementById("cd").innerHTML=n>0?"還有 "+n+" 天出發 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z'/></svg>":(n>-12?"旅途中 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='M4 15v-3a8 8 0 0 1 16 0v3 M4 13h4v7H4z M16 13h4v7h-4z'/></svg>":"旅程結束 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='M12 20 4 12C-1 5 7 1 12 7c5-6 13-2 8 5z'/></svg>");
 var FL=[["12/10","CX489","台北（TPE） → 香港（HKG）","10:45 → 13:00"],["12/10","CX751","香港（HKG） → 曼谷（BKK）","14:30 → 16:40"],["12/16","PG281","芭達雅（UTP） → 普吉（HKT）","13:00 → 14:40"],["12/21","PG270","普吉（HKT） → 曼谷（BKK）","07:45 → 09:20"],["12/21","CX618","曼谷（BKK） → 香港（HKG）","13:05 → 17:00"],["12/21","CX402","香港（HKG） → 台北（TPE）","18:25 → 20:10"]];
 document.getElementById("fls").innerHTML='<tr><th>日期</th><th>航班</th><th>路線 / 時間</th></tr>'+FL.map(function(f){return '<tr><td>'+f[0]+'</td><td><b>'+f[1]+'</b></td><td>'+f[2]+'<br><small>'+f[3]+'（當地）</small></td></tr>'}).join("");
-var P=["#證件錢財","護照","電子機票 / 登機證","音樂祭票券 / 實體手環","泰銖現金 + 信用卡","#音樂祭","防水手機袋","耳塞","防曬 + 帽子","小腰包 / 斜背包","行動電源","濕紙巾","輕便雨衣","#衣物","演出服","好走的高子鞋","泳裝","#其他","充電器 + 轉接頭","常備藥"];
-var Pk={};try{Pk=JSON.parse(localStorage.getItem("thpack")||"{}")}catch(e){}
+var P = [
+  "#證件、票券",
+  "護照正本、泰國電子入境卡 TDAC",
+  "Tomorrowland 手環、電子票、Hotel Package 訂單",
+  "EDC 票券／手環、兩場接駁憑證",
+  "機票、住宿確認信、旅遊保險",
+  "泰銖、信用卡",
+  "#衣物",
+  "音樂節穿搭 4 套、日常穿搭 3 套（中間洗一次）",
+  "內褲 8 件、襪子 8 雙、內衣 3–4 件",
+  "睡衣、薄外套、泳衣",
+  "穿熟的球鞋、拖鞋",
+  "髒衣袋、濕衣袋",
+  "#音樂節隨身包",
+  "透氣貼身小包、音樂耳塞",
+  "空塑膠水瓶、未開封防曬（≤100 mL）",
+  "輕便雨衣、快乾小毛巾、備用襪子",
+  "髮圈、面紙、護照防水袋",
+  "手機、行動電源、短充電線",
+  "#盥洗與其他",
+  "牙刷牙膏、洗卸用品、保養品、化妝品",
+  "防蚊液、止汗膏、生理用品",
+  "隱形眼鏡、備用眼鏡",
+  "個人常用藥、OK 繃、水泡貼",
+  "eSIM、充電頭、充電線",
+];
+var Pk={};try{Pk=JSON.parse(localStorage.getItem("thpack-v2")||"{}")}catch(e){}
 function rp(){document.getElementById("pack").innerHTML=P.map(function(t,i){return t[0]=="#"?'<h3 style="margin-top:10px;font-size:.95rem">'+t.slice(1)+'</h3>':'<label><input type="checkbox" data-i="'+i+'"'+(Pk[i]?" checked":"")+'><span class="'+(Pk[i]?"done":"")+'">'+t+'</span></label>'}).join("")}
-document.getElementById("pack").onchange=function(e){Pk[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("thpack",JSON.stringify(Pk))}catch(x){}rp()};
+document.getElementById("pack").onchange=function(e){Pk[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("thpack-v2",JSON.stringify(Pk))}catch(x){}rp()};
 const routes={sch:'itinerary',lin:'dj',fav:'favorites',fl:'travel',bag:'checklist'};
 function selectPane(){
  const hash=location.hash.slice(1);
