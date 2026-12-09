@@ -359,7 +359,8 @@ var S=[
 ["Minimal House", "12/16–12/17", "191/21 Rat-U-Thit 200 Pee Rd, Pa Tong, Kathu District, Phuket 83150 · Trip.com 已確認 · 12/15 18:00 前免費取消（飯店當地時間）· 入住憑確認函", "Minimal House 191/21 Rat-U-Thit 200 Pee Rd, Pa Tong, Kathu District, Phuket 83150"],
 ["The Deck Condominium","12/17–12/20","81 Rat Uthit Song Roi Pi Rd, Pa Tong, Kathu, Phuket 83150","The DECK CONDOMINIUM, 81 Rat Uthit Song Roi Pi Rd, Pa Tong, Kathu District, Phuket 83150"],
 ["Guesthouse Phuket Airport","12/20–12/21","Thepkasattri-Naiyang Rd, Sa Khu, Thalang, Phuket 83110 · Agoda 列有行李寄放","Guesthouse Phuket Airport, Thepkasattri -Naiyang Road, Tambon Sa Khu, Thalang District, Phuket 83110"]];
-var T=["訂 12/14–16 芭達雅飯店","訂 12/16–17 芭東飯店","確認 The Deck 入住時間（問房東）","確認 Guesthouse 上午寄放時段、凌晨進房","12/15 決定行程","12/16 09:30 叫 GrabCar 去 UTP","確認 EDC 交通（來回）","確認 Tomorrowland 接駁時間","預約 EDC 散場回 Guesthouse 的車、約上車點","12/21 05:15 去機場的車","網路 SIM / eSIM","保險 / 護照效期"];
+// Keep removed to-do slots as null because saved checkboxes use array indices.
+var T=["訂 12/14–16 芭達雅飯店","訂 12/16–17 芭東飯店","確認 The Deck 入住時間（問房東）","確認 Guesthouse 上午寄放時段、凌晨進房","12/15 決定行程",null,"確認 EDC 交通（來回）","確認 Tomorrowland 接駁時間","預約 EDC 散場回 Guesthouse 的車、約上車點","12/21 05:15 去機場的車","網路 SIM / eSIM","保險 / 護照效期"];
 function tripDayIndex(now=new Date()){
  const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Bangkok',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
  const date=Object.fromEntries(parts.map(p=>[p.type,p.value]));
@@ -386,7 +387,7 @@ function render(){
 nav.onclick=function(e){var b=e.target.closest("button");if(b){cur=+b.dataset.i;render();scrollTo(0,0)}};
 document.getElementById("stays").innerHTML='<tr><th>住宿</th><th>日期</th></tr>'+S.map(function(s){return '<tr><td>'+(s[0].indexOf("待訂")==0?'<span class="tbd">'+esc(s[0])+'</span>':'<a href="'+map(s[3])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>')+(s[2]?'<br><small>'+esc(s[2])+'</small>':'')+'</td><td>'+s[1]+'</td></tr>'}).join("");
 var st={};try{st=JSON.parse(localStorage.getItem("thtrip")||"{}")}catch(e){}
-function rt(){document.getElementById("todo").innerHTML=T.map(function(t,i){if(i<2 || st[i] || t==="12/15 決定行程")return "";return '<label><input type="checkbox" data-i="'+i+'"'+(st[i]?" checked":"")+'><span class="'+(st[i]?"done":"")+'">'+t+'</span></label>'}).join("")}
+function rt(){document.getElementById("todo").innerHTML=T.map(function(t,i){if(!t || i<2 || st[i] || t==="12/15 決定行程")return "";return '<label><input type="checkbox" data-i="'+i+'"'+(st[i]?" checked":"")+'><span class="'+(st[i]?"done":"")+'">'+t+'</span></label>'}).join("")}
 document.getElementById("todo").onchange=function(e){st[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("thtrip",JSON.stringify(st))}catch(x){}rt()};
 var n=Math.ceil((new Date(2026,11,10)-new Date())/864e5);
 document.getElementById("cd").innerHTML=n>0?"還有 "+n+" 天出發 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z'/></svg>":(n>-12?"旅途中 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='M4 15v-3a8 8 0 0 1 16 0v3 M4 13h4v7H4z M16 13h4v7h-4z'/></svg>":"旅程結束 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='M12 20 4 12C-1 5 7 1 12 7c5-6 13-2 8 5z'/></svg>");
