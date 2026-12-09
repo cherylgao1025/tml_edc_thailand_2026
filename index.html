@@ -1,28 +1,933 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f7f4">
-<title>泰國音樂節行程 · 2026 年 12 月</title>
-<meta name="description" content="芭達雅與普吉的 Tomorrowland、EDC 音樂節行程和 DJ 時間表。">
-<link rel="stylesheet" href="style.css">
-<script src="festival-data.js" defer></script>
-<script src="festival.js" defer></script>
-<script src="trip.js" defer></script>
-</head>
-<body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#overview"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> 泰國音樂節行程</a><span class="top-date">2026 年 12 月 10–21 日</span></div></header>
-<main class="wrap">
-<nav class="tabs" aria-label="行程功能">
-  <a href="#itinerary" data-tab="itinerary">行程</a><a href="#dj" data-tab="dj">演出表</a><a href="#favorites" data-tab="favorites">收藏</a><a href="#travel" data-tab="travel">航班住宿</a><a href="#checklist" data-tab="checklist">待辦</a>
-<button id="order-switch" type="button" aria-haspopup="dialog">☷ 排序</button>
-</nav>
-<dialog id="order-dialog" aria-labelledby="order-title"><h2 id="order-title">分頁排序</h2><p class="subtext">拖曳把手排序</p><ol id="order-list"></ol><p id="order-status" class="sr-only" role="status"></p><form method="dialog"><button class="action">完成</button></form></dialog>
-<dialog id="gathering-dialog" aria-labelledby="gathering-title"><form method="dialog" class="dialog-dismiss"><button type="submit" aria-label="關閉 The Gathering" autofocus>✕</button></form><div id="gathering-content"></div></dialog>
-<div id="view"></div>
-<noscript><p>請在瀏覽器啟用 JavaScript 以查看行程。</p></noscript>
-<footer><div><a href="https://thailand.tomorrowland.com/en/">Tomorrowland 官網</a><a href="https://thailand.edc.com/en/">EDC 官網</a></div></footer>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>泰國行 12/10–12/21</title>
+<style>
+:root{--bg:#f6f0e4;--card:#fffdf8;--tx:#12302f;--mut:#667a75;--ac:#0b7f82;--ac2:#1d5c7a;--on:#fff;--bd:#e6dcc6;--warn:#fff3bf;--warnt:#7a5c00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"Noto Sans TC",system-ui,sans-serif}
+.hero{--s1:#8fdcea;--s2:#fbeccc;--sun:#ffd166;--w1:#7fdad3;--w2:#2fb5b3;--w3:#0b7f82;--leaf:#2f9e6e;--sand:#ecd9a8;position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2))}
+.pane{display:none}.pane.on{display:block}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.72rem;padding:8px 2px;cursor:pointer}
+.tabs button span{display:block;font-size:1.25rem}
+.tabs button.on{color:var(--ac);font-weight:600}.tabs button span{display:grid;place-items:center}.tabs button span svg{transition:fill .18s ease,transform .18s ease}.tabs button.on span svg{fill:var(--ac);stroke:var(--ac);transform:scale(1.08)}
+.set{display:flex;gap:6px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--bd)}
+.set small{color:var(--mut)}.set .x{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer}
+.add{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.add input{flex:1;min-width:70px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:6px 8px;font:inherit;font-size:.85rem}
+.add button{border:0;background:var(--ac);color:var(--on);border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+h3{margin:0}
+.hi{position:relative;z-index:1;max-width:720px;margin:auto;padding:22px 90px 100px 16px}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero h1,.hero .sub{color:#12302f}.hero .sub{opacity:.8}
+.gl{fill:none;stroke:#12302f;stroke-width:1.5;opacity:.6;stroke-linecap:round}
+.sun{transform-origin:510px 58px;animation:pulse 5s ease-in-out infinite}
+.fr{transform-origin:445px 112px;animation:sway 4s ease-in-out infinite alternate}
+.w{animation:flow 12s linear infinite}.w2{animation-duration:8s;animation-direction:reverse}.w3{animation-duration:5s}
+.g{animation:fly 28s linear infinite}.g2{animation-delay:-14s;animation-duration:36s}
+@keyframes flow{to{transform:translateX(-720px)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes fly{from{transform:translateX(-60px)}to{transform:translateX(800px)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+h1{margin:0;font-size:1.5rem}.sub{color:var(--mut);font-size:.9rem}
+.cd{display:inline-block;margin-top:8px;animation:bob 3s ease-in-out infinite;background:linear-gradient(90deg,var(--ac),var(--ac2));color:var(--on);padding:4px 12px;border-radius:99px;font-size:.85rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:8px 16px;max-width:720px;margin:auto;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--bd)}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer;text-align:center}
+nav button.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+nav small{display:block;opacity:.7;font-size:.7rem}
+main{max-width:720px;margin:auto;padding:12px 16px 100px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:12px;animation:up .4s ease both}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--on);margin-right:4px}
+.tag.fest{background:#e07a5f;color:#2a1008}
+.stay{color:var(--mut);font-size:.88rem;margin:6px 0}
+.tbd{background:var(--warn);color:var(--warnt);padding:2px 8px;border-radius:8px;font-size:.8rem}
+ul.tl{list-style:none;padding:0;margin:8px 0}
+ul.tl li{padding:6px 0 6px 14px;border-left:2px solid var(--bd);position:relative}
+ul.tl li::before{content:"";position:absolute;left:-5px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+ul.tl b{color:var(--ac2)}
+a{color:var(--ac2)}
+.ideas{font-size:.9rem;color:var(--mut)}
+h2{font-size:1.1rem;margin:20px 0 8px}
+label{display:flex;gap:8px;align-items:flex-start;padding:5px 0}
+.done{text-decoration:line-through;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--bd);vertical-align:top}
+.wrap{overflow-x:auto}
+
+:root {color-scheme:light;--bg:#f5f7fa;--card:#fff;--tx:#29323e;--mut:#535f6e;--ac:#426182;--ac2:#374f69;--bd:#d7dfe8}
+body {min-height:100vh;background:linear-gradient(150deg,#f9fafc,#edf2f7)}
+nav,.tabs {background:#f7f9fc}
+.ui-icon{width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#nav{border:0;scrollbar-width:none;gap:8px;padding:8px 0 12px}
+#nav::-webkit-scrollbar{display:none}
+#nav button{min-width:54px;min-height:48px;line-height:1.25;font-size:.98rem;touch-action:manipulation}
+#fls td{border-bottom:0}#fls tr:nth-child(even),#stays tr:nth-child(even){background:#f6f8fb}#stays td{border-bottom:0}
+</style><style>
+.transport-tips{margin-top:.8rem}.transport-tips summary{cursor:pointer;padding:.65rem 0;font-weight:600}.transport-tips ul{padding-inline-start:1.35rem}.transport-tips li{margin:.35rem 0}.trip-status,.bag-note{font-size:.9rem}.bag-note{padding:0 .75rem}
+</style></head><body>
+<header class="hero"><svg class="scene" viewBox="0 0 720 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="sun" cx="510" cy="58" r="46" fill="var(--sun)" opacity=".25"/><circle cx="510" cy="58" r="28" fill="var(--sun)"/>
+<g transform="translate(0 30)"><g class="g"><path class="gl" d="M0 0q7-7 14 0q7-7 14 0"/></g></g>
+<g transform="translate(0 62)"><g class="g g2"><path class="gl" d="M0 0q5-5 10 0q5-5 10 0"/></g></g>
+<g transform="translate(0 140)"><g class="w w1"><path fill="var(--w1)" d="M0 14Q45 0 90 14T180 14T270 14T360 14T450 14T540 14T630 14T720 14T810 14T900 14T990 14T1080 14T1170 14T1260 14T1350 14T1440 14V90H0Z"/></g></g>
+<g transform="translate(0 158)"><g class="w w2"><path fill="var(--w2)" d="M0 14Q45 0 90 14T180 14T270 14T360 14T450 14T540 14T630 14T720 14T810 14T900 14T990 14T1080 14T1170 14T1260 14T1350 14T1440 14V90H0Z"/></g></g>
+<g transform="translate(0 176)"><g class="w w3"><path fill="var(--w3)" d="M0 14Q45 0 90 14T180 14T270 14T360 14T450 14T540 14T630 14T720 14T810 14T900 14T990 14T1080 14T1170 14T1260 14T1350 14T1440 14V90H0Z"/></g></g>
+<path d="M300 220Q430 172 620 212V220Z" fill="var(--sand)"/>
+<path d="M425 196Q433 152 445 112" stroke="#8b5e3c" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g class="fr" fill="var(--leaf)"><path d="M445 112Q420 90 385 102Q420 100 445 112Z"/><path d="M445 112Q430 80 400 72Q433 86 445 112Z"/><path d="M445 112Q450 77 475 64Q457 87 445 112Z"/><path d="M445 112Q470 87 510 94Q475 100 445 112Z"/><path d="M445 112Q475 107 500 132Q470 120 445 112Z"/><path d="M445 112Q417 110 393 134Q420 120 445 112Z"/><circle cx="441" cy="118" r="4" fill="#6b4423"/><circle cx="450" cy="119" r="4" fill="#6b4423"/></g></svg>
+<div class="hi"><h1><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 21q3-9 2-14 M12 7Q6 2 2 9q6-2 10-2Q9 1 6 2 M12 7q5-7 10-2-6 0-10 2 8-1 10 7-5-5-10-7"/></svg> 泰國行 12/10–12/21</h1>
+<div class="sub">Pattaya (Tomorrowland) &amp; Phuket ( EDC )</div>
+<span class="cd" id="cd"></span></div></header>
+<main>
+<section class="pane on" id="p-sch"><nav id="nav"></nav><div id="day"></div></section>
+<section class="pane" id="p-lin"><div id="music"></div><template id="music-template"><style>
+:host{color-scheme:light;--paper:#f7f7f4;--ink:#29323e;--muted:#535f6e;--line:#d7dfe8;--accent:#426182;--blue:#374f69;font:15px 'PingFang TC','Microsoft JhengHei',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}a{color:var(--blue);text-underline-offset:4px}a:hover{color:var(--accent)}:focus-visible{outline:3px solid #ae5638;outline-offset:3px}
+.wrap{max-width:1140px;margin:auto;padding-inline:clamp(16px,4vw,52px)}.top{background:#fffdf8;color:var(--ink);border-bottom:1px solid var(--line)}.bar,.tabs,.head,.day-head,.festival-head,footer,.festival-meta{display:flex;align-items:center;justify-content:space-between;gap:16px}.bar{min-height:63px}.brand{display:flex;align-items:center;gap:10px;font-weight:760;text-decoration:none;color:var(--ink)}.brand:hover{color:var(--accent)}.logo{font:25px Georgia,serif}.top-date,small,.subtext,.set-stage,.set-genre,.todo small,footer{font-size:.9rem;color:var(--muted)}.top-date{color:var(--muted)}.tabs{justify-content:flex-start;gap:clamp(14px,4vw,44px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}.tabs a{display:block;padding:17px 0 13px;text-decoration:none;font-weight:650;border-bottom:3px solid transparent}.tabs a[aria-current]{border-color:var(--accent);color:var(--accent)}#nav-count{font-size:.77rem}
+h1,h2,h3,p{margin:0}h1,h2{font-family:'DM Sans','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;letter-spacing:-.025em}h2{font-size:clamp(22px,3vw,30px);line-height:1.3}h3{font-size:1.08rem;line-height:1.4}.overview,.layout,.full{padding-top:clamp(24px,4vw,46px)}.cover{display:grid;grid-template-columns:1fr 1fr;background:#e8eef4;margin-bottom:34px}.cover>div:first-child{padding:clamp(22px,4vw,48px)}.cover h1{font-size:clamp(30px,4.4vw,52px);line-height:1.1;margin:12px 0 16px}.cover h1 span{display:block;color:var(--accent)}.kicker,time,.event-time,.set-time{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}.action{display:inline-block;margin-top:22px;background:var(--blue);color:white;text-decoration:none;padding:11px 17px}.action:hover{background:var(--accent);color:white}
+.chapters,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}.chapters{margin-top:12px}.chapter{display:grid;grid-template-columns:90px 1fr;gap:12px;text-decoration:none;border-top:1px solid var(--line);padding:20px 0}.chapter p,.card p,.todo small{line-height:1.65;color:var(--muted);margin-top:5px}.chapter:hover h3{text-decoration:underline}.head{margin-bottom:22px}.head small{text-align:right}.dates,.festival-dates,.festival-switch{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px}.date,.festival-switch button,.festival-meta button{background:transparent;border:1px solid var(--line);color:var(--blue);padding:8px 13px}.date{flex:1 0 48px}.date span,.date strong,.flight-pair span,.set-stage,.todo small{display:block}.date span{font-size:.8rem}.date[aria-pressed=true],button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.card{border-top:2px solid var(--blue);padding:20px 0;margin-top:18px}.day-head{justify-content:space-between;align-items:flex-start}.tag{font-size:.83rem;color:var(--blue);background:#e6edf5;padding:4px 8px;white-space:nowrap}.events,.set-results{list-style:none;padding:0;margin:18px 0 0}.event,.set-row{display:grid;gap:16px;padding:16px 0;border-top:1px solid var(--line)}.event{grid-template-columns:132px 1fr}.event p{margin:4px 0 0}.links,.festival-switch{display:flex;gap:8px 16px;flex-wrap:wrap}.links{margin-top:10px;font-size:.94rem}.flight-pair{display:flex;align-items:center;justify-content:space-between;margin:16px 0}.flight-pair b{font:700 1.65rem Georgia,serif}.flight-pair span{color:var(--accent)}.connection,.note{background:#edf1f6;padding:18px}.todo label{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue)}
+.festival-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.festival-filters label{display:grid;gap:6px;color:var(--muted)}input[type=search],select{min-width:0;width:100%;font-size:16px;padding:10px;background:white;color:var(--ink);border:1px solid #a9b5bd}.festival-dates .date{white-space:nowrap}.set-row{grid-template-columns:minmax(112px,.65fr) minmax(0,1.4fr) minmax(0,1fr);align-items:center}.set-genre.is-house{color:var(--accent)}.set-empty{padding:16px}.set-time{font-size:.94rem}.festival-panel{margin-top:5px}.festival-meta{margin-bottom:8px}.festival-meta span{font-size:.9rem}.event-title-link{color:var(--accent)}footer{margin-top:36px;border-top:1px solid var(--line);padding:20px 0 36px}footer div{display:flex;gap:14px;flex-wrap:wrap}#view{min-height:58vh}
+@media(max-width:650px){.cover{grid-template-columns:1.25fr .75fr}.cover>div:first-child{padding:20px 14px}.cover p{font-size:.88rem}.chapters,.grid{grid-template-columns:1fr}.chapter{padding:14px 0}.event{grid-template-columns:90px minmax(0,1fr);gap:10px}.festival-head,.head{align-items:flex-start;flex-wrap:wrap}.festival-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.festival-filters label:first-child{grid-column:1/-1}.set-row{grid-template-columns:92px minmax(0,1fr);gap:4px 10px}.set-genre{grid-column:2}.top-date{font-size:.74rem}.brand{gap:5px}.tabs{gap:20px}.date{padding:6px 7px}.head small{text-align:left}footer{flex-wrap:wrap}}
+
+
+.cover { border-radius: 24px; overflow: hidden; }
+.cover h1 { font-size: clamp(30px, 4.4vw, 52px); }
+.cover h1 span { color: inherit; }
+.cover-art { display: grid; place-items: center; padding: 16px; color: #607a97; background: #dce6ef; }
+.cover-art svg { width: 100%; max-width: 340px; height: auto; }
+.chapter, .card { background: #fffdf8; border: 1px solid var(--line); border-radius: 20px; padding: clamp(14px, 2.3vw, 24px); }
+.chapters, .grid { gap: 12px; }
+.chapter:hover { background: #eaf0f7; }
+.connection, .note { background: #edf1f6; }
+.action, .date, .festival-switch button, .festival-meta button, input[type=search], select { border-radius: 12px; }
+.tag { border-radius: 999px; }
+:focus-visible { outline-color: var(--accent); }
+@media (max-width: 650px) {
+  .cover h1 { font-size: clamp(23px, 6.2vw, 34px); }
+  .cover-art { padding: 9px; }
+  .grid .card { margin-top: 0; }
+}
+
+.flight-pair > div:last-child { text-align: right; }
+.flight-pair small { display: block; margin-bottom: 4px; }
+#order-switch,.save-set,#order-list button{background:#edf2f7;border:1px solid #c9d4df;color:var(--blue);border-radius:10px;padding:7px 10px;font-size:.9rem}
+#order-switch{margin-inline-start:auto;position:sticky;right:0;flex-shrink:0;background:#e5ecf3;box-shadow:-5px 0 0 var(--paper)}
+#order-dialog{width:min(360px,90vw);padding:24px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:#fffdf8;box-shadow:0 20px 60px #26374b26}
+#order-dialog::backdrop{background:#27344955}#order-list{list-style:none;margin:16px 0;padding:0}#order-list li{display:flex;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}#order-list span{flex:1}#order-list button:disabled{opacity:.3}#order-dialog .action{margin:0;border:0}
+.festival-filters select,.festival-filters input[type=search]{border:1px solid #d7e0e9;background-color:#f2f5f8;border-radius:14px;padding:11px 14px;color:var(--ink)}
+.festival-filters input[type=search]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23526c89' stroke-width='1.6'%3E%3Ccircle cx='7.5' cy='7.5' r='5'/%3E%3Cpath d='m11.5 11.5 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;padding-left:39px}
+.set-row{grid-template-columns:minmax(110px,.7fr) minmax(0,1.4fr) minmax(0,1fr) auto}.save-set[aria-pressed=true]{color:white;background:var(--blue)}.conflict{grid-column:1/-1;color:#8b472d}
+@media(max-width:650px){.set-row{grid-template-columns:80px minmax(0,1fr) auto}.set-row .save-set{grid-column:3;grid-row:1/3}.set-genre{grid-column:2}}
+
+/* Compact daily overview and inline navigation. */
+.tabs > a,.tabs > button{flex:none}
+#order-switch{position:static;margin-inline-start:0;box-shadow:none}
+.dates .overview-date{flex:0 0 64px;white-space:nowrap}
+.layout .overview{padding-top:12px}
+.cover{grid-template-columns:minmax(0,1fr) minmax(82px,28%);margin-bottom:20px;border-radius:18px}
+.cover>div:first-child{padding:clamp(12px,2.8vw,24px)}
+.cover .cover-title{font-family:system-ui,sans-serif;font-size:clamp(20px,5.7vw,38px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;margin:3px 0 5px}
+.cover .cover-title span{display:inline;color:var(--accent)}
+.cover .action{margin-top:10px;padding:7px 10px;font-size:.9rem}
+.cover-art svg{max-width:165px}
+@media(max-width:400px){.cover{grid-template-columns:minmax(0,1fr) 64px}.cover p{font-size:.82rem}}
+/* Native phone-friendly dialogs and pointer/touch sorting. */
+#gathering-dialog{width:min(660px,calc(100% - 26px));max-height:86vh;max-height:86dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,4vw,24px);background:#fffdf8;color:var(--ink);box-shadow:0 20px 60px #26374b38}
+#gathering-dialog::backdrop{background:#18233388}
+.dialog-dismiss{position:sticky;top:0;float:right;z-index:1;margin:0 0 6px 8px}
+.dialog-dismiss button{border:1px solid var(--line);border-radius:12px;background:#edf2f7;min-width:40px;min-height:40px;color:var(--blue)}
+.gathering-sheet .head{display:block;margin-bottom:12px}.gathering-sheet .head span{display:block;margin-top:4px}.gathering-sheet .events{margin-top:0}
+.event-title-link{font:inherit;font-weight:inherit}
+#order-dialog{max-height:85dvh;padding:18px}
+#order-dialog h2{margin-bottom:5px}
+#order-list li{position:relative;padding:2px 6px;min-height:43px}
+#order-list .drag-handle{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;padding:2px 12px;min-height:38px;font-size:1.55rem;line-height:1}
+#order-list .drag-handle[aria-pressed=true]{background:var(--blue);color:white}
+#order-list .is-dragging{opacity:.55;background:#eaf0f7}
+#order-list .drop-before::before,#order-list .drop-after::after{content:"";position:absolute;inset-inline:0;height:3px;background:var(--blue);border-radius:2px}
+#order-list .drop-before::before{top:-2px}#order-list .drop-after::after{bottom:-2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Stage columns share a single proportional local-time axis. */
+.timetable-hint{margin:13px 0 8px}
+.timetable-scroll{overflow:auto;max-height:min(68vh,670px);border:1px solid #cdd9e5;border-radius:14px;background:#fff;isolation:isolate}
+.stage-grid{width:calc(var(--axis) + var(--stages) * var(--lane));--axis:52px;--lane:116px;--min:2.15px;--half:64.5px}
+.stage-grid-head,.stage-grid-body{display:grid;grid-template-columns:var(--axis) repeat(var(--stages),var(--lane))}
+.stage-grid-head{position:sticky;top:0;z-index:3;background:#eef3f8}
+.axis-heading,.stage-label{margin:0;padding:11px 8px;min-height:44px;font-size:.92rem;font-weight:750;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;border-bottom:1px solid #cdd9e5}
+.axis-heading,.time-axis{position:sticky;left:0;background:#edf2f7;z-index:2;border-right:1px solid #cdd9e5}
+.stage-label{overflow-wrap:anywhere;border-right:1px solid #dae3ec;border-top:3px solid var(--stage-accent);background:var(--stage-tint)}
+.stage-0{--stage-tint:#e9eff9;--stage-accent:#47638c}.stage-1{--stage-tint:#f4eafa;--stage-accent:#80609a}.stage-2{--stage-tint:#e7f4ee;--stage-accent:#47785e}.stage-3{--stage-tint:#f9eee0;--stage-accent:#88683c}.stage-4{--stage-tint:#f8e9eb;--stage-accent:#945b67}.stage-5{--stage-tint:#e3f2f5;--stage-accent:#457680}
+.timed-grid .stage-lane,.timed-grid .time-axis{position:relative;height:calc(var(--duration) * var(--min) + 22px)}
+.timed-grid .time-axis{position:sticky;left:0}
+.timed-grid .stage-lane{background:repeating-linear-gradient(to bottom,#dce5ee 0 1px,transparent 1px var(--half));background-position:0 10px;border-right:1px solid #e0e7ee}
+.time-axis time{position:absolute;top:calc(10px + var(--tick) * var(--min));right:6px;transform:translateY(-50%);font-size:.8rem;white-space:nowrap}
+.time-axis small{display:block;text-align:right;font-size:.6rem;line-height:1}
+.timetable-set{position:relative;margin:5px;padding:6px 29px 5px 6px;background:var(--stage-tint);border:1px solid #c9d6e4;border-left:3px solid var(--stage-accent);border-radius:8px;min-width:0}
+.timetable-set strong,.timetable-set small{display:block;overflow-wrap:anywhere}.timetable-set strong{font-size:.89rem;line-height:1.17}.timetable-set small{margin-top:3px;font-size:.73rem;line-height:1.15}
+.timed-set{position:absolute;top:calc(11px + (var(--start) - var(--first)) * var(--min));height:calc(var(--length) * var(--min) - 2px);left:3px;right:3px;margin:0;overflow:auto}
+.grid-save{position:absolute;top:3px;right:3px;padding:0;min-width:26px;min-height:27px;font-size:1.1rem;line-height:1;border-radius:7px;background:#ffffffa8}
+.grid-save:focus-visible{outline-offset:-2px}
+.pending-grid .time-axis{padding:10px 3px;text-align:center;font-size:.8rem}
+.pending-grid .stage-lane{border-right:1px solid #e0e7ee}.pending-grid .timetable-set{min-height:52px}
+
+.full + .full{margin-top:1.5rem}
+#set-results{margin-top:.75rem}
+
+/* Festival accents */
+.top {
+  background: linear-gradient(110deg, #fffaf2, #f6f8fc 60%, #eef5f4);
+  border-top: 3px solid;
+  border-image: linear-gradient(90deg, #79aca7, #92a9c6 48%, #d2a29d) 1;
+}
+.brand .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 33px;
+  height: 33px;
+  border-radius: 10px;
+  background: #354f66;
+}
+.logo i {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: #b6dbcc;
+}
+.logo i:nth-child(2), .logo i:nth-child(4) { height: 13px; background: #e0e6e8; }
+.logo i:nth-child(3) { height: 19px; background: #f4c8ad; }
+.day .day-head::after {
+  content: "";
+  flex: 0 0 50px;
+  height: 20px;
+  align-self: center;
+  background: repeating-radial-gradient(circle at 100% 100%, transparent 0 5px, #91acae 6px 7px, transparent 8px 11px);
+  border-radius: 0 0 6px 0;
+}
+.cover-art { background: transparent; }
+.cover {
+  background: var(--afterglow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo i { animation: soundcheck 560ms ease-in-out 2 alternate; }
+  .logo i:nth-child(even) { animation-delay: 100ms; }
+  #day-plan, .overview .cover { animation: arrive 200ms ease-out; }
+  .grid-save.just-saved { animation: star-pop 270ms ease-out; }
+  .cover-art svg path[stroke-linejoin] { stroke-dasharray: 550; animation: trace-wave 850ms ease-out; }
+}
+@keyframes soundcheck { from { transform: scaleY(.42); } to { transform: scaleY(1); } }
+@keyframes arrive { from { opacity: .65; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes star-pop { 45% { transform: scale(1.17) rotate(-7deg); } }
+@keyframes trace-wave { from { stroke-dashoffset: 550; } to { stroke-dashoffset: 0; } }
+
+
+:host { --afterglow: radial-gradient(ellipse at 80% 20%, #ffe3cf, transparent 63%),
+              linear-gradient(145deg, #e2efea, #cbdbe8); }
+body {
+  min-height: 100vh;
+  background: linear-gradient(#ffffff70, #ffffff70), var(--afterglow);
+}
+.top, #order-switch, .tag { background: var(--afterglow); }
+.tabs a[aria-current] { border-bottom-color: #567f7b; }
+.chapter, .card, #order-dialog, #gathering-dialog {
+  background: linear-gradient(110deg, #ffffffdc, #ffffffbb), var(--afterglow);
+}
+.chapter:hover, .connection, .note {
+  background: linear-gradient(#ffffff70, #ffffff70), var(--afterglow);
+}
+
+.date, .festival-switch button, .festival-meta button {
+  background: #fff;
+  border-color: #82909a;
+  color: #273947;
+}
+.dates .date[aria-pressed=true], .festival-dates .date[aria-pressed=true] {
+  background: #ddd5f5;
+  border-color: #82709a;
+  color: #42354f;
+  box-shadow: inset 0 0 0 1px #82709a;
+}
+.festival-switch button[aria-pressed=true], .festival-meta button[aria-pressed=true] {
+  background: #c7e9dc;
+  border-color: #658b7b;
+  color: #244e44;
+  box-shadow: inset 0 0 0 1px #658b7b;
+}
+.cover .action, .action {
+  background: #ffd0c6;
+  border: 1px solid #ad7d73;
+  color: #613b37;
+}
+#order-switch {
+  background: #fff5dc;
+  border-color: #976e33;
+  color: #654413;
+}
+.tabs a[aria-current] { color: #233f57; border-bottom-color: #294a68; }
+
+.action:hover, .cover .action:hover { background: #f7c2b9; color: #613b37; }
+
+body {background:#f6f0e4}
+.coast {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#94dfe8,#fff0cf);--sun:#ffd166;--w1:#7fdad3;--w2:#2fb5b3;--w3:#0b7f82;--leaf:#2f9e6e;--sand:#ecd9a8}
+.coast .scene {position:absolute;right:0;bottom:0;height:100%;width:min(72%,680px);z-index:-1}
+.coast .gl {fill:none;stroke:#567675;stroke-width:1.5}
+.coast .bar {min-height:145px;align-items:flex-start;justify-content:center;flex-direction:column;gap:5px}
+.coast .brand,.coast .top-date {background:#fff9ebdd;border-radius:10px;padding:3px 9px;color:#234748}
+.chapter,.card {background:#fffdf8;border-color:#dfd5bf}
+.day .event {position:relative;border-top:0;border-left:2px solid #d9ccac;padding-left:16px}
+.day .event::before {content:"";position:absolute;left:-5px;top:22px;width:8px;height:8px;background:#237f7e;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+ .coast .w {animation:coast-wave 18s linear infinite}
+ .coast .w2 {animation-duration:14s;animation-direction:reverse}
+ .coast .w3 {animation-duration:10s}
+}
+@keyframes coast-wave {to{transform:translateX(-720px)}}
+@media(max-width:650px){
+ .coast .bar{min-height:118px}
+ .tabs{position:fixed;z-index:8;inset:auto 0 0;background:#fffdf8;border-top:1px solid #dbd0bb;justify-content:space-around;gap:0;padding:4px 3px calc(4px + env(safe-area-inset-bottom))}
+ .tabs a{padding:10px 3px;font-size:.88rem}
+ #order-switch{font-size:.8rem;padding:5px}
+ main.wrap{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+:host{display:block;background:transparent;color:#29323e}
+.full,.festival{padding-top:0}.head{margin-bottom:8px}.festival-panel{background:#f7f9fc;padding:12px}.festival-head{gap:6px;flex-wrap:wrap}.festival-filters{gap:6px;margin:6px 0}.festival-filters label{gap:2px}.festival-filters input,.festival-filters select{padding-block:6px}.links{margin-top:4px}.festival-meta{margin:4px 0}.stage-grid{--min:1.7px;--half:51px}.timetable-scroll,.stage-lane{background-color:#f5f7fa}.stage-label,.axis-heading{padding:5px;min-height:32px}.pending-grid .timetable-set{min-height:36px;margin:2px}.timetable-set{padding-top:3px;padding-bottom:3px}.timetable-set small{margin-top:1px}
+@media(max-width:650px){.festival-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.festival-filters label:first-child{grid-column:1/-1}}
+
+.festival-switch{display:grid;grid-template-columns:1fr 1fr;background:#e8eff6;padding:4px;border-radius:14px;gap:3px}
+.festival-switch button,.festival-meta button,.festival-dates .date{min-height:44px;color:#344f6b;border:1px solid #acbed0;background:#fff}
+.festival-switch button{border-color:transparent;background:transparent}
+.festival-switch button[aria-pressed=true],.festival-meta button[aria-pressed=true],.festival-dates .date[aria-pressed=true]{background:#426182;color:white;border-color:#426182;box-shadow:none}
+.festival-head{display:grid;gap:6px}
+.festival-dates{display:flex;gap:6px;padding:0}.festival-dates .date{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:4px}
+.festival-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.festival-filters label{display:grid;gap:3px;color:#40556a;font-size:.88rem}
+.festival-filters label:first-child{grid-column:1/-1}
+.festival-filters input[type=search],.festival-filters select{min-height:44px;width:100%;background-color:white;border:1px solid #acbed0;border-radius:9px}
+.festival-meta button{border-radius:24px;padding:5px 14px}
+@media(min-width:650px){.festival-filters{grid-template-columns:2fr 1fr 1fr}.festival-filters label:first-child{grid-column:auto}}
+
+.festival-switch { margin-bottom:16px; }
+.festival-head { margin-bottom:16px; }
+.festival-dates { margin:0; }
+.festival-head + .festival-filters { margin-top:0; }
+#set-results { margin-top:14px; }
+.festival-panel > .festival-switch { margin-bottom:0; }
+.festival-panel > .festival-head { margin:0; padding-block:14px; }
+.festival-links-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.festival-links-row .links{margin:0;display:flex;gap:12px;flex-wrap:wrap}.festival-links-row #set-count{white-space:nowrap;font-size:.9rem;color:#535f6e}
+
+
+</style><div id="music-view"></div></template></section>
+<section class="pane" id="p-fl"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z"/></svg> 航班</h2><div class="card wrap"><table id="fls"></table><p class="bag-note"><b>12/21 行李</b>　BKK 領取 → 國泰重新託運 → 直掛 TPE</p></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V5h16v15 M2 20h20 M9 20v-4h6v4 M8 9h2 M14 9h2"/></svg> 住宿</h2><div class="card wrap"><table id="stays"></table></div></section>
+<section class="pane" id="p-bag"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4z m3 8 3 3 7-7"/></svg> 代辦（會自動記住）</h2><p class="trip-status">已完成 · TDAC、手環處理</p><div class="card" id="todo"></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M8 10v7 M16 10v7"/></svg> 行李</h2><div class="card" id="pack"></div></section>
 </main>
-</body>
-</html>
+<div class="tabs" id="tabs"><button class="on" data-p="sch"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 3v5 M16 3v5"/></svg></span>行程</button><button data-p="lin"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3 M4 13h4v7H4z M16 13h4v7h-4z"/></svg></span>演出表</button><button data-p="fav"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.5 4.5 1 6.3-5.5-3-5.5 3 1-6.3L3 9.6l6.3-.9z"/></svg></span>收藏</button><button data-p="fl"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z"/></svg></span>航班住宿</button><button data-p="bag"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M8 10v7 M16 10v7"/></svg></span>行李代辦</button></div>
+<script>
+var D=[
+{d:"12/10",w:"四",t:"抵達 → 芭達雅",tags:["飛行"],stay:0,ev:[["10:45","CX489 台北 → 香港 13:00"],["14:30","CX751 香港 → 曼谷 16:40"],["入境後","BKK 1 樓 8 號門買票"],["18:30","巴士 → 北芭達雅車站（約 2 小時）"],["抵達後","Grab → Crystal Palace 入住、晚餐"]],transport:{summary:"車資與備案",items:["巴士 ฿135／人＋短程 Grab 約 ฿80–150／車。","北站班次客滿或錯過：問櫃檯後續班次與下車點，或直接叫 Grab（約 ฿1,200–1,800／車）。","飯店接送：Agoda 列 US$84，BKK 接機價以飯店回覆為準。","The Gathering 指定接駁末班 18:00，抵達日趕不上。"],links:[["巴士班次","https://airportpattayabus.com/airport-pattaya/"],["派對接駁","https://thailand.tomorrowland.com/en/practical/hotel-packages/"]]}},
+{d:"12/11",w:"五",t:"Tomorrowland Day 1",tags:["Festival"],f:1,stay:0,ev:[["白天","吃飯、準備"],["中午","飯店套裝接駁（或 Grab bike）去 Wisdom Valley"],["13:00","活動開始，到隔天 01:00"]]},
+{d:"12/12",w:"六",t:"Tomorrowland Day 2",tags:["Festival"],f:1,stay:0,ev:[["上午","睡飽"],["中午","搭接駁出發"],["13:00","活動開始，到隔天 01:00"]]},
+{d:"12/13",w:"日",t:"Tomorrowland Day 3",tags:["Festival"],f:1,stay:0,ev:[["中午","搭接駁出發"],["13:00","活動開始，到午夜"],["散場後","接駁回飯店"]]},
+{d:"12/14",w:"一",t:"換飯店",tags:["移動"],stay:1,ev:[["上午","Crystal Palace 退房"],["下午","Tycoon Suite 入住"],["晚上","Club Panda？或其他點子"]],ideas:"點子：Walking Street 夜生活、Sanctuary of Truth、Jomtien 海灘咖啡廳、泰式按摩恢復體力。"},
+{d:"12/15",w:"二",t:"芭達雅自由日",tags:["自由"],stay:1,ev:[["11:00","Terminal 21 Pattaya 午餐、逛街"],["15:30","芭達雅海灘散步"],["17:30","海邊看夕陽、海鮮晚餐"],["20:30","回 Tycoon Suite 收行李"]],ideas:"點子：Koh Larn 一日遊、Nong Nooch 植物園、Khao Chi Chan 大佛、Terminal 21 Pattaya 逛街、海鮮晚餐。"},
+{d:"12/16",w:"三",t:"飛普吉",tags:["飛行"],stay:2,ev:[["09:30","Tycoon Suite 退房、叫 GrabCar"],["10:00","出發 → UTP 機場，目標 11:00 抵達"],["13:00","PG281 UTP → 普吉 14:40"],["晚上","入住 Minimal House，隔天搬去 The Deck"]]},
+{d:"12/17",w:"四",t:"搬到 The Deck",tags:["移動"],stay:3,ev:[["上午","Minimal House 退房 → The Deck 寄行李"],["白天","芭東自由逛"],["依房東時間","回 The Deck 入住"]]},
+{d:"12/18",w:"五",t:"EDC Day 1",tags:["Festival"],f:1,stay:3,ev:[["白天","芭東休息"],["下午","去 Rhythm Park"],["15:00","活動開始，到午夜，結束後回 The Deck"]]},
+{d:"12/19",w:"六",t:"EDC Day 2",tags:["Festival"],f:1,stay:3,ev:[["下午","出發"],["15:00","活動開始，到午夜"],["回來後","把行李收好，明早退房"]]},
+{d:"12/20",w:"日",t:"EDC Day 3 + 寄行李",tags:["Festival","移動"],f:1,stay:4,ev:[["08:30","從 The Deck 退房"],["~10:00","Guesthouse Phuket Airport 寄行李、確認凌晨進房"],["15:00","EDC Day 3，到午夜"]]},
+{d:"12/21",w:"一",t:"回台北",tags:["飛行"],stay:4,ev:[["散場後","預約車回 Guesthouse 取行李、休息（車待訂）"],["05:15","民宿出發，目標 05:45 到機場"],["07:45","PG270 普吉 HKT → 曼谷 BKK 09:20"],["轉機","BKK 領行李 → 國泰國際線報到，直掛 TPE"],["13:05","CX618 曼谷 BKK → 香港 HKG 17:00"],["18:25","CX402 香港 HKG → 台北 TPE 20:10"]],transport:{summary:"EDC 散場交通",items:["Cherngtalay Wittayakom School 凌晨沒有一般 PKSB 往機場。","建議與司機約散場上車點，目的地設 Guesthouse。GrabBike 視現場接單。","持 EDC 機場線接駁證可搭官方回程車（23:00–02:00），抵達後仍須回民宿取行李。"],links:[["PKSB 時刻表","https://phuketsmartbus.com/timetable"],["EDC 接駁","https://thailand.edc.com/en/travel/shuttles/"]]}}];
+var S=[
+["Crystal Palace Hotel, Pattaya","12/10–12/14","Tomorrowland 套裝","Crystal Palace Hotel Pattaya"],
+["Tycoon Suite by Goad Avadhess Hospitality", "12/14–12/16", "36/29 Moo 10, Soi 9, South Pattaya Rd, Pattaya 20150", "Tycoon Suite by Goad Avadhess Hospitality, 36/29 Moo 10, Soi 9, South Pattaya Road, Pattaya"],
+["Minimal House", "12/16–12/17", "191/21 Rat-U-Thit 200 Pee Rd, Pa Tong, Kathu District, Phuket 83150 · Trip.com 已確認 · 12/15 18:00 前免費取消（飯店當地時間）· 入住憑確認函", "Minimal House 191/21 Rat-U-Thit 200 Pee Rd, Pa Tong, Kathu District, Phuket 83150"],
+["The Deck Condominium","12/17–12/20","81 Rat Uthit Song Roi Pi Rd, Pa Tong, Kathu, Phuket 83150","The DECK CONDOMINIUM, 81 Rat Uthit Song Roi Pi Rd, Pa Tong, Kathu District, Phuket 83150"],
+["Guesthouse Phuket Airport","12/20–12/21","Thepkasattri-Naiyang Rd, Sa Khu, Thalang, Phuket 83110 · Agoda 列有行李寄放","Guesthouse Phuket Airport, Thepkasattri -Naiyang Road, Tambon Sa Khu, Thalang District, Phuket 83110"]];
+var T=["訂 12/14–16 芭達雅飯店","訂 12/16–17 芭東飯店","確認 The Deck 入住時間（問房東）","確認 Guesthouse 上午寄放時段、凌晨進房","12/15 決定行程","12/16 09:30 叫 GrabCar 去 UTP","確認 EDC 交通（來回）","確認 Tomorrowland 接駁時間","預約 EDC 散場回 Guesthouse 的車、約上車點","12/21 05:15 去機場的車","網路 SIM / eSIM","保險 / 護照效期"];
+function tripDayIndex(now=new Date()){
+ const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Bangkok',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+ const date=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+ return date.year==='2026' ? Math.max(0,D.findIndex(x=>x.d===date.month+'/'+date.day)) : 0;
+}
+var cur=tripDayIndex(),nav=document.getElementById("nav");
+function map(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function transportDetails(info){
+ if(!info) return "";
+ const tips=info.items.map(item=>'<li>'+esc(item)+'</li>').join("");
+ const links=info.links.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join(" · ");
+ return '<details class="transport-tips"><summary>'+esc(info.summary)+'</summary><ul>'+tips+'</ul>'+links+'</details>';
+}
+function render(){
+ nav.innerHTML=D.map(function(x,i){return '<button class="'+(i==cur?"on":"")+'" data-i="'+i+'">'+x.d.slice(3)+'<small>'+x.w+'</small></button>'}).join("");
+ var x=D[cur],s=S[x.stay],tbd=s[0].indexOf("待訂")==0;
+ const activeDate=nav.querySelector('.on');
+ if(activeDate) nav.scrollLeft=activeDate.offsetLeft-nav.offsetLeft-(nav.clientWidth-activeDate.offsetWidth)/2;
+ document.getElementById("day").innerHTML='<div class="card"><div>'+x.tags.map(function(t){return '<span class="tag'+(x.f?" fest":"")+'">'+t+'</span>'}).join("")+'</div><h2 style="margin:8px 0 0">'+x.d+'（'+x.w+'）'+esc(x.t)+'</h2>'+
+ '<div class="stay"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V5h16v15 M2 20h20 M9 20v-4h6v4 M8 9h2 M14 9h2"/></svg> '+(tbd?'<span class="tbd">'+esc(s[0])+'</span>':'<a href="'+map(s[3])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>')+'</div>'+
+ '<ul class="tl">'+x.ev.map(function(e){return '<li><b>'+esc(e[0])+'</b> '+esc(e[1])+'</li>'}).join("")+'</ul>'+(x.ideas?'<div class="ideas"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8z M9 20h6"/></svg> '+esc(x.ideas)+'</div>':'')+transportDetails(x.transport)+'</div>';
+}
+nav.onclick=function(e){var b=e.target.closest("button");if(b){cur=+b.dataset.i;render();scrollTo(0,0)}};
+document.getElementById("stays").innerHTML='<tr><th>住宿</th><th>日期</th></tr>'+S.map(function(s){return '<tr><td>'+(s[0].indexOf("待訂")==0?'<span class="tbd">'+esc(s[0])+'</span>':'<a href="'+map(s[3])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>')+(s[2]?'<br><small>'+esc(s[2])+'</small>':'')+'</td><td>'+s[1]+'</td></tr>'}).join("");
+var st={};try{st=JSON.parse(localStorage.getItem("thtrip")||"{}")}catch(e){}
+function rt(){document.getElementById("todo").innerHTML=T.map(function(t,i){if(i<2 || st[i] || t==="12/15 決定行程")return "";return '<label><input type="checkbox" data-i="'+i+'"'+(st[i]?" checked":"")+'><span class="'+(st[i]?"done":"")+'">'+t+'</span></label>'}).join("")}
+document.getElementById("todo").onchange=function(e){st[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("thtrip",JSON.stringify(st))}catch(x){}rt()};
+var n=Math.ceil((new Date(2026,11,10)-new Date())/864e5);
+document.getElementById("cd").innerHTML=n>0?"還有 "+n+" 天出發 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z'/></svg>":(n>-12?"旅途中 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='M4 15v-3a8 8 0 0 1 16 0v3 M4 13h4v7H4z M16 13h4v7h-4z'/></svg>":"旅程結束 <svg class='ui-icon' aria-hidden='true' viewBox='0 0 24 24'><path d='M12 20 4 12C-1 5 7 1 12 7c5-6 13-2 8 5z'/></svg>");
+var FL=[["12/10","CX489","台北（TPE） → 香港（HKG）","10:45 → 13:00"],["12/10","CX751","香港（HKG） → 曼谷（BKK）","14:30 → 16:40"],["12/16","PG281","芭達雅（UTP） → 普吉（HKT）","13:00 → 14:40"],["12/21","PG270","普吉（HKT） → 曼谷（BKK）","07:45 → 09:20"],["12/21","CX618","曼谷（BKK） → 香港（HKG）","13:05 → 17:00"],["12/21","CX402","香港（HKG） → 台北（TPE）","18:25 → 20:10"]];
+document.getElementById("fls").innerHTML='<tr><th>日期</th><th>航班</th><th>路線 / 時間</th></tr>'+FL.map(function(f){return '<tr><td>'+f[0]+'</td><td><b>'+f[1]+'</b></td><td>'+f[2]+'<br><small>'+f[3]+'（當地）</small></td></tr>'}).join("");
+var P=["#證件錢財","護照","電子機票 / 登機證","音樂祭票券 / 實體手環","泰銖現金 + 信用卡","#音樂祭","防水手機袋","耳塞","防曬 + 帽子","小腰包 / 斜背包","行動電源","濕紙巾","輕便雨衣","#衣物","演出服","好走的高子鞋","泳裝","#其他","充電器 + 轉接頭","常備藥"];
+var Pk={};try{Pk=JSON.parse(localStorage.getItem("thpack")||"{}")}catch(e){}
+function rp(){document.getElementById("pack").innerHTML=P.map(function(t,i){return t[0]=="#"?'<h3 style="margin-top:10px;font-size:.95rem">'+t.slice(1)+'</h3>':'<label><input type="checkbox" data-i="'+i+'"'+(Pk[i]?" checked":"")+'><span class="'+(Pk[i]?"done":"")+'">'+t+'</span></label>'}).join("")}
+document.getElementById("pack").onchange=function(e){Pk[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("thpack",JSON.stringify(Pk))}catch(x){}rp()};
+const routes={sch:'itinerary',lin:'dj',fav:'favorites',fl:'travel',bag:'checklist'};
+function selectPane(){
+ const hash=location.hash.slice(1);
+ const id=Object.keys(routes).find(k=>routes[k]===hash)||(['stays','flights'].includes(hash)?'fl':'sch');
+ const pane=id==='fav'?'lin':id;
+ document.querySelectorAll('.pane').forEach(n=>n.classList.toggle('on',n.id==='p-'+pane));
+ document.querySelectorAll('#tabs button').forEach(n=>n.classList.toggle('on',n.dataset.p===id));
+ if(pane==='lin') renderMusic();
+ if(id==='sch' && !hash.startsWith('day-')){cur=tripDayIndex();render()}
+ if(id==='sch' && /^day-\d+$/.test(hash)){cur=Math.max(0,D.findIndex(x=>x.d==='12/'+hash.slice(4)));render()}
+}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=routes[b.dataset.p];scrollTo(0,0)}};
+render();rt();rp();
+</script>
+<script>
+// Set times use Thailand local time. Post-midnight sets stay under the festival day.
+const festivalSets = {
+  tml: {
+    11: [
+      ["Goldfish", 0, "13:00", "14:25"],
+      ["Rave Republic", 0, "14:25", "15:25"],
+      ["Youna", 0, "15:25", "16:25"],
+      ["Henri PFR", 0, "16:30", "17:30"],
+      ["Lilly Palmer", 0, "17:35", "18:35"],
+      ["John Newman", 0, "18:35", "19:35"],
+      ["Kevin de Vries", 0, "19:40", "20:40"],
+      ["HALŌ", 0, "20:40", "21:40"],
+      ["Vini Vici", 0, "21:45", "22:45"],
+      ["Alan Walker", 0, "22:50", "23:50"],
+      ["Martin Garrix", 0, "23:50", "00:50"],
+      ["Mike Bond", 1, "13:00", "14:30"],
+      ["Sm1le", 1, "14:30", "16:00"],
+      ["Kryder", 1, "16:00", "17:30"],
+      ["Raiden", 1, "17:30", "19:00"],
+      ["Honey Gee", 1, "19:00", "20:00"],
+      ["Wukong", 1, "20:00", "21:00"],
+      ["Bassjackers", 1, "21:00", "22:00"],
+      ["MANDY", 1, "22:00", "23:00"],
+      ["Da Tweekaz", 1, "23:00", "00:00"],
+      ["Flosstradamus b2b Yellow Claw", 1, "00:00", "01:00"],
+      ["Jonnie B", 2, "13:00", "15:00"],
+      ["Lonskii", 2, "15:00", "16:30"],
+      ["Amy Wiles", 2, "16:30", "18:00"],
+      ["Marsh", 2, "18:00", "19:30"],
+      ["Eli & Fur b2b Yotto", 2, "19:30", "21:00"],
+      ["Cosmic Gate", 2, "21:00", "22:00"],
+      ["Aly & Fila", 2, "22:00", "23:30"],
+      ["Ferry Corsten b2b Marsh", 2, "23:30", "00:00"],
+      ["Ferry Corsten", 2, "00:00", "01:00"],
+      ["DaDoo", 3, "13:00", "15:00"],
+      ["DJ Licious", 3, "15:00", "16:30"],
+      ["Camila Jun", 3, "16:30", "18:00"],
+      ["Elfigo", 3, "18:00", "19:30"],
+      ["Linska", 3, "19:30", "21:00"],
+      ["Solardo", 3, "21:00", "22:30"],
+      ["CamelPhat", 3, "22:30", "00:00"],
+      ["Claudine", 4, "13:00", "14:30"],
+      ["Hyalyte", 4, "14:30", "16:00"],
+      ["Saint Ludo", 4, "16:00", "17:30"],
+      ["Oppidan", 4, "17:30", "19:00"],
+      ["Pegassi", 4, "19:00", "21:00"],
+      ["X CLUB.", 4, "21:00", "23:00"],
+      ["Funk Tribu", 4, "23:00", "01:00"],
+      ["Jijie", 5, "13:00", "15:00"],
+      ["Vicky Kroon", 5, "15:00", "17:00"],
+      ["Makasi", 5, "17:00", "19:00"],
+      ["Palmera", 5, "19:00", "20:30"],
+      ["Lennert Wolfs", 5, "20:30", "22:00"],
+      ["TA:REK", 5, "22:00", "00:00"],
+      ["Jelle DK", 6, "13:00", "17:00"],
+      ["Jan V", 6, "17:00", "21:00"],
+      ["Jerrooo", 6, "21:00", "01:00"],
+    ],
+    12: [
+      ["Riviere", 0, "13:00", "14:25"],
+      ["KARTY", 0, "14:25", "15:25"],
+      ["Meaghan", 0, "15:25", "16:25"],
+      ["Ian Asher", 0, "16:30", "17:30"],
+      ["Miss Monique", 0, "17:35", "18:35"],
+      ["Nervo", 0, "18:35", "19:35"],
+      ["Sub Zero Project", 0, "19:40", "20:40"],
+      ["Artbat", 0, "20:40", "21:40"],
+      ["Afrojack", 0, "21:45", "22:45"],
+      ["Dimitri Vegas & Like Mike", 0, "22:50", "23:50"],
+      ["Steve Aoki", 0, "23:50", "00:50"],
+      ["Row1", 1, "13:00", "14:30"],
+      ["XY", 1, "14:30", "16:00"],
+      ["Meguru", 1, "16:00", "18:00"],
+      ["Nakadia", 1, "18:00", "19:30"],
+      ["Amber Broos b2b Space 92", 1, "19:30", "21:00"],
+      ["Hannah Laing", 1, "21:00", "22:30"],
+      ["Nico Moreno", 1, "22:30", "00:00"],
+      ["Puffer P", 2, "13:00", "14:30"],
+      ["Tripical Note", 2, "14:30", "16:00"],
+      ["Firaga", 2, "16:00", "17:30"],
+      ["Ghost Rider", 2, "17:30", "19:00"],
+      ["Somnia", 2, "19:00", "20:00"],
+      ["Blazy", 2, "20:00", "21:00"],
+      ["Blastoyz b2b WHITENO1SE", 2, "21:00", "22:00"],
+      ["Vegas", 2, "22:00", "23:00"],
+      ["Mad Maxx b2b Stryker", 2, "23:00", "00:00"],
+      ["Infected Mushroom", 2, "00:00", "01:00"],
+      ["PETRA", 3, "13:00", "14:30"],
+      ["Romeo Blanco", 3, "14:30", "16:00"],
+      ["Manuals", 3, "16:00", "17:30"],
+      ["NOME.", 3, "17:30", "19:00"],
+      ["DJ Sally", 3, "19:00", "20:00"],
+      ["22 Bullets", 3, "20:00", "21:00"],
+      ["Dubvision", 3, "21:00", "22:00"],
+      ["Yves V", 3, "22:00", "23:00"],
+      ["Third Party", 3, "23:00", "00:00"],
+      ["DVBBS", 3, "00:00", "01:00"],
+      ["An!ka", 4, "13:00", "15:00"],
+      ["Meltmode", 4, "15:00", "17:00"],
+      ["Bibi Seck", 4, "17:00", "19:00"],
+      ["Luuk van Dijk", 4, "19:00", "20:30"],
+      ["DJ Boring b2b Luuk van Dijk", 4, "20:30", "21:30"],
+      ["DJ Boring", 4, "21:30", "23:00"],
+      ["Mind Against", 4, "23:00", "01:00"],
+      ["Arten", 5, "13:00", "15:00"],
+      ["Semsei", 5, "15:00", "17:00"],
+      ["Rebeca Ark", 5, "17:00", "19:00"],
+      ["DJ Licious", 5, "19:00", "21:00"],
+      ["Carly Wilford", 5, "21:00", "22:30"],
+      ["Coco Bevan", 5, "22:30", "00:00"],
+      ["Jan V", 6, "13:00", "17:00"],
+      ["Jerrooo", 6, "17:00", "21:00"],
+      ["Jelle DK", 6, "21:00", "01:00"],
+    ],
+    13: [
+      ["Nuttrix", 0, "13:00", "14:25"],
+      ["Halo", 0, "14:25", "15:25"],
+      ["Botcash", 0, "15:25", "16:25"],
+      ["MATTN", 0, "16:30", "17:30"],
+      ["Kölsch", 0, "17:35", "18:35"],
+      ["Novah", 0, "18:35", "19:35"],
+      ["R3HAB", 0, "19:40", "20:40"],
+      ["Alok", 0, "20:40", "21:40"],
+      ["Lost Frequencies", 0, "21:45", "22:45"],
+      ["Swedish House Mafia", 0, "22:50", "23:50"],
+      ["Yukio", 1, "13:00", "15:00"],
+      ["Xenia Dia", 1, "15:00", "16:30"],
+      ["Luna & Lenthe", 1, "16:30", "18:00"],
+      ["Henri Bergmann", 1, "18:00", "19:30"],
+      ["Agents Of Time", 1, "19:30", "21:00"],
+      ["Kevin de Vries b2b MORTEN", 1, "21:00", "22:30"],
+      ["Artbat b2b R3HAB", 1, "22:30", "00:00"],
+      ["Lora Matia", 2, "13:00", "14:30"],
+      ["Angemi", 2, "14:30", "16:00"],
+      ["Tiger Drama", 2, "16:00", "17:30"],
+      ["Whisnu Santika", 2, "17:30", "18:30"],
+      ["Matisse & Sadko", 2, "18:30", "19:30"],
+      ["Lucas & Steve", 2, "19:30", "20:30"],
+      ["Laidback Luke", 2, "20:30", "22:00"],
+      ["Quintino", 2, "22:00", "23:00"],
+      ["Brennan Heart", 2, "23:00", "00:00"],
+      ["J-Nana", 3, "13:00", "14:30"],
+      ["Maysaa", 3, "14:30", "16:00"],
+      ["Pixzy", 3, "16:00", "17:00"],
+      ["Merow", 3, "17:00", "18:00"],
+      ["RayRay", 3, "18:00", "19:00"],
+      ["Sabai", 3, "19:00", "20:00"],
+      ["Andromedik", 3, "20:00", "21:00"],
+      ["Apashe", 3, "21:00", "22:00"],
+      ["Netsky", 3, "22:00", "23:00"],
+      ["Yellow Claw", 3, "23:00", "00:00"],
+      ["Dennis Gold", 4, "13:00", "15:00"],
+      ["Capoon", 4, "15:00", "16:30"],
+      ["Dino Lenny", 4, "16:30", "18:00"],
+      ["Maxi Meraki", 4, "18:00", "19:30"],
+      ["AMÉMÉ b2b Honeyluv", 4, "19:30", "21:00"],
+      ["DJ Tennis", 4, "21:00", "22:30"],
+      ["Joris Voorn b2b Krystal Klear", 4, "22:30", "00:00"],
+      ["Joulie", 5, "13:00", "15:00"],
+      ["Neon", 5, "15:00", "17:00"],
+      ["演出者待公布", 5, "17:00", "18:30"],
+      ["Onfaya", 5, "18:30", "20:00"],
+      ["AdamK", 5, "20:00", "21:30"],
+      ["JoWaves", 5, "21:30", "23:00"],
+      ["Jerrooo", 6, "13:00", "17:00"],
+      ["Jelle DK", 6, "17:00", "21:00"],
+      ["Jan V", 6, "21:00", "00:00"],
+    ],
+  },
+  edc: {
+    18: [
+      ["Above & Beyond","kineticFIELD"],
+      ["Charlotte de Witte","kineticFIELD"],
+      ["Dom Dolla","kineticFIELD"],
+      ["Funk Tribu","kineticFIELD"],
+      ["Hanky","kineticFIELD"],
+      ["SABAI","kineticFIELD"],
+      ["Wujackers","kineticFIELD"],
+      ["Andy C","circuitGROUNDS"],
+      ["ATLiens","circuitGROUNDS"],
+      ["Basstripper","circuitGROUNDS"],
+      ["Dennett","circuitGROUNDS"],
+      ["Kamiko","circuitGROUNDS"],
+      ["Leveltronics (Subtronics B2B Level Up)","circuitGROUNDS"],
+      ["Nghtshift","circuitGROUNDS"],
+      ["Peekaboo","circuitGROUNDS"],
+      ["&friends","neonGARDEN"],
+      ["Ana Rova","neonGARDEN"],
+      ["Baggi","neonGARDEN"],
+      ["CamelPhat","neonGARDEN"],
+      ["Vintage Culture","neonGARDEN"],
+      ["WhoMadeWho (Hybrid DJ Set)","neonGARDEN"],
+      ["Coop","stereoBLOOM"],
+      ["Guide","stereoBLOOM"],
+      ["Jackie Hollander","stereoBLOOM"],
+      ["Korolova","stereoBLOOM"],
+      ["KREAM","stereoBLOOM"],
+      ["Odd Mob","stereoBLOOM"],
+      ["OMNOM","stereoBLOOM"],
+      ["Adiel B2B Annē","bionicJUNGLE"],
+      ["Barbara Lago","bionicJUNGLE"],
+      ["JWP.","bionicJUNGLE"],
+      ["Noise Mafia B2B Afem Syko","bionicJUNGLE"],
+      ["PETERBLUE","bionicJUNGLE"],
+      ["Pnny Collective","bionicJUNGLE"],
+      ["Baiyia","BOOMBOX"],
+      ["BazerX","BOOMBOX"],
+      ["B-Set b2b Ex-Dee","BOOMBOX"],
+      ["HI3ND","BOOMBOX"],
+      ["L33","BOOMBOX"],
+      ["Sean Fortune","BOOMBOX"],
+      ["Siren","BOOMBOX"],
+      ["Tini Space","BOOMBOX"],
+      ["ALLEYCVT",""],
+    ],
+    19: [
+      ["Am Not Joy","kineticFIELD"],
+      ["James Hype","kineticFIELD"],
+      ["Kaskade","kineticFIELD"],
+      ["Kikie","kineticFIELD"],
+      ["Martin Garrix","kineticFIELD"],
+      ["Mau P","kineticFIELD"],
+      ["Subtronics (Sunset Set)","kineticFIELD"],
+      ["I Hate Models","circuitGROUNDS"],
+      ["Jaidee","circuitGROUNDS"],
+      ["Kaku","circuitGROUNDS"],
+      ["Kanine B2B Sota","circuitGROUNDS"],
+      ["Restricted","circuitGROUNDS"],
+      ["Space 92 x Popof Present: Turbulences","circuitGROUNDS"],
+      ["Taiki Nulight","circuitGROUNDS"],
+      ["Afem Syko B2B Funk Tribu","neonGARDEN"],
+      ["horsegiirL","neonGARDEN"],
+      ["Nakadia","neonGARDEN"],
+      ["NOON","neonGARDEN"],
+      ["Supergloss","neonGARDEN"],
+      ["VTSS","neonGARDEN"],
+      ["ALPHA 9","stereoBLOOM"],
+      ["Andrew Rayel","stereoBLOOM"],
+      ["Daxson","stereoBLOOM"],
+      ["Giuseppe Ottaviani","stereoBLOOM"],
+      ["Hannah Laing","stereoBLOOM"],
+      ["MaRLo","stereoBLOOM"],
+      ["Paul van Dyk","stereoBLOOM"],
+      ["Thanac","stereoBLOOM"],
+      ["Alex Wann","bionicJUNGLE"],
+      ["ChaseWest","bionicJUNGLE"],
+      ["Ekanan","bionicJUNGLE"],
+      ["GUDFELLA","bionicJUNGLE"],
+      ["OMRI.","bionicJUNGLE"],
+      ["Rafael","bionicJUNGLE"],
+      ["Certified","BOOMBOX"],
+      ["Elsss","BOOMBOX"],
+      ["Fazad","BOOMBOX"],
+      ["Lee:on","BOOMBOX"],
+      ["Nø Sense","BOOMBOX"],
+      ["Sam Linden","BOOMBOX"],
+      ["Xulalit","BOOMBOX"],
+      ["Yann Lawyer","BOOMBOX"],
+    ],
+    20: [
+      ["Bravery","kineticFIELD"],
+      ["Carta","kineticFIELD"],
+      ["DJ Snake","kineticFIELD"],
+      ["Green Velvet B2B Steve Angello","kineticFIELD"],
+      ["Juntaro","kineticFIELD"],
+      ["Miss Monique","kineticFIELD"],
+      ["Worship","kineticFIELD"],
+      ["Hamdi","circuitGROUNDS"],
+      ["Max Styler","circuitGROUNDS"],
+      ["Osmosis Jones","circuitGROUNDS"],
+      ["RØZ","circuitGROUNDS"],
+      ["Sofi Tukker","circuitGROUNDS"],
+      ["SundaySundae","circuitGROUNDS"],
+      ["Tiësto","circuitGROUNDS"],
+      ["Dean Turnley","neonGARDEN"],
+      ["FIFI","neonGARDEN"],
+      ["Jamie Jones","neonGARDEN"],
+      ["Loco Dice","neonGARDEN"],
+      ["Mr. Sour B2B Sachi Moki","neonGARDEN"],
+      ["Omar+","neonGARDEN"],
+      ["Anderex","stereoBLOOM"],
+      ["Coone","stereoBLOOM"],
+      ["Da Tweekaz","stereoBLOOM"],
+      ["Darren Styles","stereoBLOOM"],
+      ["Lil Texas","stereoBLOOM"],
+      ["Showtek Hardstyle Set","stereoBLOOM"],
+      ["Sickmode","stereoBLOOM"],
+      ["Sihk","stereoBLOOM"],
+      ["Bella Claxton B2B Kyle Starkey","bionicJUNGLE"],
+      ["Clara Cuvé","bionicJUNGLE"],
+      ["Genji","bionicJUNGLE"],
+      ["Oxyboy","bionicJUNGLE"],
+      ["Quest","bionicJUNGLE"],
+      ["Yanamaste","bionicJUNGLE"],
+      ["Anti Headliner","BOOMBOX"],
+      ["Brenda","BOOMBOX"],
+      ["Jojoh","BOOMBOX"],
+      ["Karlie","BOOMBOX"],
+      ["Nobiblack","BOOMBOX"],
+      ["Sweetheatt","BOOMBOX"],
+      ["Thanawisut Yotmek","BOOMBOX"],
+      ["Yao","BOOMBOX"],
+    ],
+  },
+  stageLabels: ["Mainstage", "Freedom by Budweiser", "Crystal Garden by Anker", "CODEX", "CORE", "Papillon", "Moose Bar"],
+};
+
+
+const musicRoot=document.getElementById('music').attachShadow({mode:'open'});
+musicRoot.append(document.getElementById('music-template').content.cloneNode(true));
+const weekday=date=>'週'+'日一二三四五六'[new Date(2026,11,date).getDay()];
+const links=list=>'<div class="links">'+list.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+'</a>').join('')+'</div>';
+function renderMusic(){
+ musicRoot.getElementById('music-view').innerHTML=location.hash==='#favorites'?favoritesView():festivalView();
+}
+const genreGroups = {
+  'House': 'DJ Licious|Carly Wilford|Coco Bevan|DJ Boring|Bibi Seck|Goldfish|Henri PFR|Ian Asher|John Newman|Lost Frequencies|Laidback Luke|Lucas & Steve|Romeo Blanco|Kryder|Jackie Hollander|Kaskade|KREAM|Sofi Tukker|Palmera|Rebeca Ark|GUDFELLA',
+  'Tech House': 'Camila Jun|Solardo|Linska|Luuk van Dijk|ChaseWest|Dean Turnley|Dom Dolla|Green Velvet|James Hype|Jamie Jones|Loco Dice|Mau P|Max Styler|Odd Mob|OMNOM|OMRI.|Rafael',
+  'Afro House': '&friends|Alex Wann|AMÉMÉ|Honeyluv|Capoon|Maxi Meraki|Onfaya|Lennert Wolfs',
+  'Progressive House': 'Marsh|Yotto|Eli & Fur|Miss Monique|Dubvision|Third Party|Matisse & Sadko|Martin Garrix|Swedish House Mafia|Agents Of Time|SABAI|ALPHA 9',
+  'Melodic House／Techno': 'Agents Of Time|ARTBAT|CamelPhat|Dino Lenny|DJ Tennis|Henri Bergmann|Joris Voorn|Kevin de Vries|Kölsch|Mind Against|Korolova|Vintage Culture|WhoMadeWho (Hybrid DJ Set)|Youna|Miss Monique',
+  'Slap House／Brazilian Bass': 'Alok|R3hab',
+  'Bass House': 'Merow|OMNOM|Odd Mob|DVBBS|Taiki Nulight',
+  'Techno': 'Lilly Palmer|Charlotte de Witte|Adiel|Annē|Amber Broos|Space 92|Nakadia|Meguru|Yanamaste|Space 92 x Popof Present: Turbulences|Barbara Lago|Bravery|Quest|Tiger Drama|Yukio|Xenia Dia',
+  'Hard Techno': 'Nico Moreno|Novah|I Hate Models|Clara Cuvé|Afem Syko|Restricted|Noise Mafia|VTSS',
+  'Trance': 'Above & Beyond|Aly & Fila|Andrew Rayel|Amy Wiles|Cosmic Gate|Daxson|Ferry Corsten|Giuseppe Ottaviani|MaRLo|Paul van Dyk|Hannah Laing|Supergloss|Funk Tribu|Lonskii',
+  'Psytrance': 'Blastoyz|Blazy|Firaga|Ghost Rider|Infected Mushroom|Mad Maxx|Puffer P|Somnia|Stryker|Tripical Note|Vegas|Vini Vici|WHITENO1SE',
+  'Hardstyle／Hardcore': 'Anderex|Brennan Heart|Coone|Da Tweekaz|Darren Styles|horsegiirL|Lil Texas|MANDY|Showtek Hardstyle Set|Sickmode|Sihk|Sub Zero Project',
+  'Drum & Bass': 'Andromedik|Andy C|Basstripper|Kanine|Sota|Netsky|Worship',
+  'Dubstep／Bass': 'ALLEYCVT|ATLiens|Apashe|Dennett|Hamdi|Leveltronics (Subtronics B2B Level Up)|Peekaboo|Subtronics (Sunset Set)|Rayray|Taiki Nulight',
+  'Trap': 'Flosstradamus|Yellow Claw|DJ Snake|Rayray|Botcash|Wukong',
+  'UK Garage／Breaks': 'Hyalyte|Oppidan|Saint Ludo|Osmosis Jones|Omar+|Bella Claxton|Kyle Starkey|X CLUB.|Pegassi|Krystal Klear|Amy Wiles',
+  'Big Room／EDM': '22 Bullets|Afrojack|Alan Walker|Angemi|Bassjackers|Carta|Dimitri Vegas & Like Mike|Kaku|MATTN|Martin Garrix|Mike Bond|MORTEN|Nervo|Quintino|Rave Republic|Steve Angello|Steve Aoki|Tiësto|Yves V|Wujackers|Raiden|Nuttrix|Wukong|KARTY|Sm1le',
+  '電子舞曲／混合曲風': 'DVBBS|Hannah Laing|horsegiirL|Makasi|Meaghan|Whisnu Santika|Jelle DK|Jan V|Jerrooo',
+  '嘻哈／混合曲風': 'DaDoo',
+};
+const genreIndex = new Map();
+const genreKey = name => name.trim().toLowerCase().normalize('NFC');
+for (const [genre, artists] of Object.entries(genreGroups)) {
+  for (const artist of artists.split('|')) {
+    const key = genreKey(artist);
+    const previous = genreIndex.get(key) || [];
+    genreIndex.set(key, [...previous, genre]);
+  }
+}
+function genresFor(artist) {
+  return genreIndex.get(genreKey(artist)) ||
+    [...new Set(artist.split(/\s+b2b\s+/i).flatMap(name => genreIndex.get(genreKey(name)) || []))];
+}
+const festivalState = {show:'tml', days:{tml:11, edc:18}, stage:'', genre:'', query:''};
+const festivalInfo = {
+  tml:{name:'Tomorrowland', dates:[11,12,13], venue:'Wisdom Valley · 芭達雅'},
+  edc:{name:'EDC Thailand', dates:[18,19,20], venue:'Rhythm Park · 普吉'},
+};
+const dayTime = time => time < '12:00' ? '隔天 ' + time : time;
+const sortTime = time => time < '12:00' ? 'z' + time : time;
+function festivalRows(show, day) {
+  const entries = festivalSets[show][day];
+  return show === 'tml' ?
+    entries.map(([artist,stage,start,end]) => ({artist, stage:festivalSets.stageLabels[stage], start, end, genres:genresFor(artist)}))
+      .sort((a,b) => sortTime(a.start).localeCompare(sortTime(b.start))) :
+    entries.map(([artist,stage]) => ({artist, stage, start:'', end:'', genres:genresFor(artist)}));
+}
+const house = genres => genres.some(genre => genre.includes('House'));
+const festivalEscape = value => String(value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[char]);
+function readList(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value) ? value.filter(item => typeof item === 'string') : [];
+  } catch { return []; }
+}
+function saveList(key, items) {
+  try { localStorage.setItem(key, JSON.stringify([...items])); } catch {}
+}
+const savedSets = new Set(readList('afterglow-favorites'));
+const setKey = (show, day, row) => JSON.stringify([show, Number(day), row.artist, row.stage, row.start]);
+function overlaps(a,b) {
+  return a.start && b.start && sortTime(a.start) < sortTime(b.end) && sortTime(b.start) < sortTime(a.end);
+}
+function musicTabs(show,day,event){
+ return `    <div class="festival-switch" role="group" aria-label="選擇音樂節">
+      ${Object.entries(festivalInfo).map(([key,info]) => `<button type="button" data-festival="${key}" aria-pressed="${show===key}">${info.name}</button>`).join('')}
+    </div>
+
+      <div class="festival-head">
+      <div class="festival-dates" role="group" aria-label="演出日期">${event.dates.map(date => `<button type="button" class="date" data-set-day="${date}" aria-pressed="${day===date}"><span>${weekday(date)}</span><strong>12/${date}</strong></button>`).join('')}</div></div>
+`;
+}
+function favoritesView(){
+ const {show,days}=festivalState;
+ const day=days[show];
+ const picks=festivalRows(show,day).filter(row=>savedSets.has(setKey(show,day,row)));
+ const stages=timetableStages(show,picks).filter(stage=>picks.some(row=>(row.stage || '舞台待公布')===stage));
+ const conflicts=picks.filter(row=>picks.some(other=>other!==row && overlaps(row,other)));
+ const warning=conflicts.length ? `<p class="conflict">時段重疊 · ${conflicts.map(row=>festivalEscape(row.artist)).join('、')}</p>` : '';
+ return `<section class="full festival"><div class="head"><h2>我的收藏</h2><a href="#dj">去挑 DJ</a></div><div class="card festival-panel">${musicTabs(show,day,festivalInfo[show])}${warning}${picks.length ? timetable(show,day,picks,stages,picks) : '<p>當天還沒有收藏</p>'}</div></section>`;
+}
+musicRoot.addEventListener('click', event => {
+  const button = event.target.closest('[data-save]');
+  if (!button) return;
+  const key = button.dataset.save;
+  if (savedSets.has(key)) savedSets.delete(key); else savedSets.add(key);
+  saveList('afterglow-favorites', savedSets);
+  if (location.hash === '#favorites') renderMusic();
+  else {
+    button.setAttribute('aria-pressed', savedSets.has(key));
+    button.classList.toggle('just-saved', savedSets.has(key));
+    button.textContent = button.classList.contains('grid-save') ? (savedSets.has(key) ? '★' : '☆') : (savedSets.has(key) ? '★ 已收藏' : '☆ 收藏');
+  }
+});
+const timelineMinutes = time => {
+  const [h,m] = time.split(':').map(Number);
+  return h * 60 + m + (h < 12 ? 1440 : 0);
+};
+const timelineLabel = minute => `${String(Math.floor(minute / 60) % 24).padStart(2,'0')}:${String(minute % 60).padStart(2,'0')}`;
+const rowRange = row => `${row.start}–${dayTime(row.end)}`;
+function timetableStages(show, rows) {
+  return show === 'tml' ? festivalSets.stageLabels : [...new Set(rows.map(row => row.stage || '舞台待公布'))];
+}
+function timetable(show, day, rows, stages, unfiltered) {
+  const timed = unfiltered.filter(row => row.start && row.end);
+  const header = stages.map((stage,index) => `<h4 class="stage-label stage-${index % 6}">${festivalEscape(stage)}</h4>`).join('');
+  const timeHead = timed.length ? '時間' : '場次';
+  const event = (row, index) => {
+    const name = festivalEscape(row.artist);
+    const key = setKey(show,day,row);
+    const saved = savedSets.has(key);
+    return `<div class="timetable-set stage-${index % 6}${row.start ? ' timed-set' : ''}"${row.start ? ` style="--start:${timelineMinutes(row.start)};--length:${timelineMinutes(row.end) - timelineMinutes(row.start)}"` : ''}>
+      <strong>${name}</strong><small>${row.start ? rowRange(row) : (row.genres.join(' · ') || '曲風待確認')}</small>
+      <button type="button" class="save-set grid-save" data-save="${festivalEscape(key)}" aria-label="收藏 ${name}" aria-pressed="${saved}">${saved ? '★' : '☆'}</button>
+    </div>`;
+  };
+  let gridBody;
+  if (timed.length) {
+    const start = Math.floor(Math.min(...timed.map(row => timelineMinutes(row.start))) / 30) * 30;
+    const end = Math.ceil(Math.max(...timed.map(row => timelineMinutes(row.end))) / 30) * 30;
+    const ticks = Array.from({length:(end-start)/30+1}, (_,i) => start+i*30);
+    gridBody = `<div class="stage-grid-body timed-grid" style="--first:${start};--duration:${end-start}">
+      <div class="time-axis">${ticks.map(minute => `<time style="--tick:${minute-start}">${minute===1440 ? '<small>隔天</small>' : ''}${timelineLabel(minute)}</time>`).join('')}</div>
+      ${stages.map((stage,i) => `<section class="stage-lane" aria-label="${festivalEscape(stage)}">${rows.filter(row => (row.stage || '舞台待公布')===stage).map(row => event(row,i)).join('')}</section>`).join('')}
+    </div>`;
+  } else {
+    gridBody = `<div class="stage-grid-body pending-grid"><div class="time-axis">待公布</div>${stages.map((stage,i) => `<section class="stage-lane" aria-label="${festivalEscape(stage)}">${rows.filter(row => (row.stage || '舞台待公布')===stage).map(row => event(row,i)).join('')}</section>`).join('')}</div>`;
+  }
+  return `${rows.length ? '' : '<p class="set-empty">沒有符合條件的演出。</p>'}<div class="timetable-scroll" tabindex="0" role="region" aria-label="並排舞台時間表，可左右滑動">
+    <div class="stage-grid" style="--stages:${stages.length}"><div class="stage-grid-head"><span class="axis-heading">${timeHead}</span>${header}</div>${gridBody}</div>
+  </div>`;
+}
+function festivalResults() {
+  const {show, days, stage, genre, query} = festivalState;
+  const needle = genreKey(query);
+  const allRows = festivalRows(show, days[show]);
+  const rows = allRows.filter(row =>
+    (!stage || (row.stage || '舞台待公布') === stage) &&
+    (!needle || genreKey(row.artist).includes(needle)) &&
+    (!genre || (genre === 'house' ? house(row.genres) : genre === 'unknown' ? !row.genres.length : row.genres.includes(genre))));
+  const stages = timetableStages(show, allRows);
+  return {html:timetable(show, days[show], rows, stage ? [stage] : stages, allRows), count:`${rows.length} 場`};
+}
+function festivalView() {
+  const {show, days, stage, genre, query} = festivalState;
+  const day = days[show];
+  const event = festivalInfo[show];
+  const availableStages = timetableStages(show, festivalRows(show,day));
+  const options = (values, selection) => values.map(([key,label]) => `<option value="${key}"${selection === key ? ' selected' : ''}>${label}</option>`).join('');
+  const results = festivalResults();
+  const festivalLinks = show === 'tml' ? [
+    ['官方時間表',`https://thailand.tomorrowland.com/en/line-up/?day=2026-12-${day}&page=timetable`],
+    ['分舞台時間對照','https://www.pattaya.love/guides/tomorrowland-pattaya-2026/'],
+  ] : [
+    ['官方陣容','https://thailand.edc.com/en/lineup/'],
+    ['每日分舞台陣容','https://edmnotify.com/news/edc-thailand-2026-stage-lineups-by-day'],
+    ['官方時間表公布資訊','https://thailand.edc.com/en/guide/guide-faq/'],
+  ];
+  return `<section class="full festival" aria-labelledby="section-title">
+    <div class="head"><h2 id="section-title">DJ 時間表</h2></div>
+    <div class="card festival-panel">${musicTabs(show,day,event)}
+      <div class="festival-filters">
+        <label><input aria-label="搜尋 DJ" type="search" id="set-query" placeholder="輸入藝人名稱" value="${festivalEscape(query)}"></label>
+        <label><select aria-label="舞台" id="set-stage">${options([['','所有舞台'], ...availableStages.map(name => [name,name])],stage)}</select></label>
+        <label><select aria-label="曲風" id="set-genre">${options([['','所有曲風'],['house','所有 House 類型'], ...Object.keys(genreGroups).map(name => [name,name]), ['unknown','曲風待確認']],genre)}</select></label>
+      </div>
+      <div class="festival-links-row">${links(festivalLinks)}<span id="set-count" role="status">${results.count}</span></div>
+      ${show === 'edc' ? '<p class="subtext">逐場演出時間待公布</p>' : ''}
+      <div id="set-results">${results.html}</div>
+    </div></section>`;
+}
+function updateFestivalResults() {
+  const results = festivalResults();
+  musicRoot.querySelector('#set-results').innerHTML = results.html;
+  musicRoot.querySelector('#set-count').textContent = results.count;
+}
+musicRoot.addEventListener('click', event => {
+  const button = event.target.closest('[data-festival], [data-set-day]');
+  if (!button) return;
+  if (button.dataset.festival) {
+    festivalState.show = button.dataset.festival;
+    festivalState.stage = '';
+  } else {
+    festivalState.days[festivalState.show] = Number(button.dataset.setDay);
+    const stages = timetableStages(festivalState.show, festivalRows(festivalState.show, Number(button.dataset.setDay)));
+    if (!stages.includes(festivalState.stage)) festivalState.stage = '';
+  }
+  const focusSelector = button.dataset.festival ? `[data-festival="${button.dataset.festival}"]` : `[data-set-day="${button.dataset.setDay}"]`;
+  renderMusic();
+  musicRoot.querySelector(focusSelector).focus({preventScroll:true});
+});
+musicRoot.addEventListener('input', event => {
+  if (event.target.id !== 'set-query') return;
+  festivalState.query = event.target.value;
+  updateFestivalResults();
+});
+musicRoot.addEventListener('change', event => {
+  const field = {'set-stage':'stage', 'set-genre':'genre'}[event.target.id];
+  if (!field) return;
+  festivalState[field] = event.target.value;
+  updateFestivalResults();
+});
+
+function selectTodayFestival(now = new Date()) {
+  const day = Number(D[tripDayIndex(now)].d.split('/')[1]);
+  const show = Object.keys(festivalInfo).find(key => festivalInfo[key].dates.includes(day));
+  if (show) {
+    festivalState.show = show;
+    festivalState.days[show] = day;
+  }
+}
+selectTodayFestival();
+window.addEventListener('hashchange',selectPane);
+selectPane();
+</script></body></html>
