@@ -348,7 +348,7 @@ var D=[
 {d:"12/14",w:"一",t:"換飯店",tags:["移動"],stay:1,ev:[["上午","Crystal Palace 退房"],["下午","Tycoon Suite 入住"],["晚上","Club Panda？或其他點子"]],ideas:"點子：Walking Street 夜生活、Sanctuary of Truth、Jomtien 海灘咖啡廳、泰式按摩恢復體力。"},
 {d:"12/15",w:"二",t:"芭達雅自由日",tags:["自由"],stay:1,ev:[["11:00","Terminal 21 Pattaya 午餐、逛街"],["15:30","芭達雅海灘散步"],["17:30","海邊看夕陽、海鮮晚餐"],["20:30","回 Tycoon Suite 收行李"]],ideas:"點子：Koh Larn 一日遊、Nong Nooch 植物園、Khao Chi Chan 大佛、Terminal 21 Pattaya 逛街、海鮮晚餐。"},
 {d:"12/16",w:"三",t:"飛普吉",tags:["飛行"],stay:2,ev:[["09:30","Tycoon Suite 退房、叫 GrabCar"],["10:00","出發 → UTP 機場，目標 11:00 抵達"],["13:00","PG281 UTP → 普吉 14:40"],["晚上","入住 Minimal House，隔天搬去 The Deck"]]},
-{d:"12/17",w:"四",t:"搬到 The Deck",tags:["移動"],stay:3,ev:[["上午","Minimal House 退房 → The Deck 寄行李"],["白天","芭東自由逛"],["依房東時間","回 The Deck 入住"]]},
+{d:"12/17",w:"四",t:"搬到 The Deck",tags:["移動"],stay:3,ev:[["上午","Minimal House 退房 → 14:00 The Deck 提前check in （⚠️重要）"],["白天","芭東自由逛"]]},
 {d:"12/18",w:"五",t:"EDC Day 1",tags:["Festival"],f:1,stay:3,ev:[["白天","芭東休息"],["下午","去 Rhythm Park"],["15:00","活動開始，到午夜，結束後回 The Deck"]]},
 {d:"12/19",w:"六",t:"EDC Day 2",tags:["Festival"],f:1,stay:3,ev:[["下午","出發"],["15:00","活動開始，到午夜"],["回來後","把行李收好，明早退房"]]},
 {d:"12/20",w:"日",t:"EDC Day 3 + 寄行李",tags:["Festival","移動"],f:1,stay:4,ev:[["08:30","從 The Deck 退房"],["~10:00","Guesthouse Phuket Airport 寄行李、確認凌晨進房"],["15:00","EDC Day 3，到午夜"]]},
@@ -360,7 +360,7 @@ var S=[
 ["The Deck Condominium","12/17–12/20","81 Rat Uthit Song Roi Pi Rd, Pa Tong, Kathu, Phuket 83150","The DECK CONDOMINIUM, 81 Rat Uthit Song Roi Pi Rd, Pa Tong, Kathu District, Phuket 83150"],
 ["Guesthouse Phuket Airport","12/20–12/21","Thepkasattri-Naiyang Rd, Sa Khu, Thalang, Phuket 83110 · Agoda 列有行李寄放","Guesthouse Phuket Airport, Thepkasattri -Naiyang Road, Tambon Sa Khu, Thalang District, Phuket 83110"]];
 // Keep removed to-do slots as null because saved checkboxes use array indices.
-var T=["訂 12/14–16 芭達雅飯店","訂 12/16–17 芭東飯店","確認 The Deck 入住時間（問房東）","確認 Guesthouse 上午寄放時段、凌晨進房","12/15 決定行程",null,"確認 EDC 交通（來回）","確認 Tomorrowland 接駁時間","預約 EDC 散場回 Guesthouse 的車、約上車點","12/21 05:15 去機場的車","網路 SIM / eSIM","保險 / 護照效期"];
+var T=["訂 12/14–16 芭達雅飯店","訂 12/16–17 芭東飯店","確認 The Deck 入住時間（問房東）",null,"12/15 決定行程",null,"確認 EDC 交通（來回）","確認 Tomorrowland 接駁時間","預約 EDC 散場回 Guesthouse 的車、約上車點","12/21 05:15 去機場的車","網路 SIM / eSIM","保險 / 護照效期"];
 function tripDayIndex(now=new Date()){
  const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Bangkok',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
  const date=Object.fromEntries(parts.map(p=>[p.type,p.value]));
