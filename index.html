@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>泰國行 12/10–12/21</title>
+<title>2026 泰國音樂節</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="./app-icon.svg">
 <style>
 :root{--bg:#f6f0e4;--card:#fffdf8;--tx:#12302f;--mut:#667a75;--ac:#0b7f82;--ac2:#1d5c7a;--on:#fff;--bd:#e6dcc6;--warn:#fff3bf;--warnt:#7a5c00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"Noto Sans TC",system-ui,sans-serif}
-.hero{--s1:#8fdcea;--s2:#fbeccc;--sun:#ffd166;--w1:#7fdad3;--w2:#2fb5b3;--w3:#0b7f82;--leaf:#2f9e6e;--sand:#ecd9a8;position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2))}
+.site-header{--s1:#8fdcea;--w1:#7fdad3;--w2:#2fb5b3;--w3:#0b7f82}
+.hero{--s2:#fbeccc;--sun:#ffd166;--leaf:#2f9e6e;--sand:#ecd9a8;position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2))}
 .pane{display:none}.pane.on{display:block}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:.72rem;padding:8px 2px;cursor:pointer}
@@ -35,6 +36,12 @@ h3{margin:0}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 h1{margin:0;font-size:1.5rem}.sub{color:var(--mut);font-size:.9rem}
+.site-header:not(.hero){position:relative;background:linear-gradient(var(--s1),#dcf4f8);border-bottom:1px solid var(--bd)}
+.toolbar-waves{position:absolute;inset:auto 0 0;width:100%;height:24px;pointer-events:none}
+.hero .toolbar-waves{display:none}
+.site-header:not(.hero) .hi{padding:12px 16px}
+.site-header:not(.hero) h1{font-size:1.1rem}
+.site-header:not(.hero) :is(.scene,.ui-icon,.sub,.cd){display:none}
 .cd{display:inline-block;margin-top:8px;animation:bob 3s ease-in-out infinite;background:linear-gradient(90deg,var(--ac),var(--ac2));color:var(--on);padding:4px 12px;border-radius:99px;font-size:.85rem}
 nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:8px 16px;max-width:720px;margin:auto;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--bd)}
 nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer;text-align:center}
@@ -69,17 +76,21 @@ nav,.tabs {background:#f7f9fc}
 </style><style>
 .transport-tips{margin-top:.8rem}.transport-tips summary{cursor:pointer;padding:.65rem 0;font-weight:600}.transport-tips ul{padding-inline-start:1.35rem}.transport-tips li{margin:.35rem 0}.trip-status,.bag-note{font-size:.9rem}.bag-note{padding:0 .75rem}
 </style></head><body>
-<header class="hero"><svg class="scene" viewBox="0 0 720 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<circle class="sun" cx="510" cy="58" r="46" fill="var(--sun)" opacity=".25"/><circle cx="510" cy="58" r="28" fill="var(--sun)"/>
-<g transform="translate(0 30)"><g class="g"><path class="gl" d="M0 0q7-7 14 0q7-7 14 0"/></g></g>
-<g transform="translate(0 62)"><g class="g g2"><path class="gl" d="M0 0q5-5 10 0q5-5 10 0"/></g></g>
+<header class="site-header hero"><svg class="scene" viewBox="0 0 720 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><g id="ocean-waves">
 <g transform="translate(0 140)"><g class="w w1"><path fill="var(--w1)" d="M0 14Q45 0 90 14T180 14T270 14T360 14T450 14T540 14T630 14T720 14T810 14T900 14T990 14T1080 14T1170 14T1260 14T1350 14T1440 14V90H0Z"/></g></g>
 <g transform="translate(0 158)"><g class="w w2"><path fill="var(--w2)" d="M0 14Q45 0 90 14T180 14T270 14T360 14T450 14T540 14T630 14T720 14T810 14T900 14T990 14T1080 14T1170 14T1260 14T1350 14T1440 14V90H0Z"/></g></g>
 <g transform="translate(0 176)"><g class="w w3"><path fill="var(--w3)" d="M0 14Q45 0 90 14T180 14T270 14T360 14T450 14T540 14T630 14T720 14T810 14T900 14T990 14T1080 14T1170 14T1260 14T1350 14T1440 14V90H0Z"/></g></g>
+</g></defs>
+<circle class="sun" cx="510" cy="58" r="46" fill="var(--sun)" opacity=".25"/><circle cx="510" cy="58" r="28" fill="var(--sun)"/>
+<g transform="translate(0 30)"><g class="g"><path class="gl" d="M0 0q7-7 14 0q7-7 14 0"/></g></g>
+<g transform="translate(0 62)"><g class="g g2"><path class="gl" d="M0 0q5-5 10 0q5-5 10 0"/></g></g>
+<use href="#ocean-waves"/>
 <path d="M300 220Q430 172 620 212V220Z" fill="var(--sand)"/>
 <path d="M425 196Q433 152 445 112" stroke="#8b5e3c" stroke-width="7" fill="none" stroke-linecap="round"/>
 <g class="fr" fill="var(--leaf)"><path d="M445 112Q420 90 385 102Q420 100 445 112Z"/><path d="M445 112Q430 80 400 72Q433 86 445 112Z"/><path d="M445 112Q450 77 475 64Q457 87 445 112Z"/><path d="M445 112Q470 87 510 94Q475 100 445 112Z"/><path d="M445 112Q475 107 500 132Q470 120 445 112Z"/><path d="M445 112Q417 110 393 134Q420 120 445 112Z"/><circle cx="441" cy="118" r="4" fill="#6b4423"/><circle cx="450" cy="119" r="4" fill="#6b4423"/></g></svg>
-<div class="hi"><h1><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 21q3-9 2-14 M12 7Q6 2 2 9q6-2 10-2Q9 1 6 2 M12 7q5-7 10-2-6 0-10 2 8-1 10 7-5-5-10-7"/></svg> 泰國行 12/10–12/21</h1>
+<svg class="toolbar-waves" viewBox="0 140 720 78" preserveAspectRatio="none" aria-hidden="true"><use href="#ocean-waves"/></svg>
+<div class="hi"><h1><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 21q3-9 2-14 M12 7Q6 2 2 9q6-2 10-2Q9 1 6 2 M12 7q5-7 10-2-6 0-10 2 8-1 10 7-5-5-10-7"/></svg> 2026 泰國音樂節</h1>
 <div class="sub">Pattaya (Tomorrowland) &amp; Phuket ( EDC )</div>
 <span class="cd" id="cd"></span></div></header>
 <main>
@@ -323,7 +334,7 @@ body {background:#f6f0e4}
 
 
 </style><div id="music-view"></div></template></section>
-<section class="pane" id="p-fl"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z"/></svg> 航班</h2><div class="card wrap"><table id="fls"></table><p class="bag-note"><b>12/21 行李</b>　BKK 領取 → 國泰重新託運 → 直掛 TPE</p></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V5h16v15 M2 20h20 M9 20v-4h6v4 M8 9h2 M14 9h2"/></svg> 住宿</h2><div class="card wrap"><table id="stays"></table></div></section>
+<section class="pane" id="p-fl"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z"/></svg> 航班</h2><div class="card wrap"><table id="fls"></table></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V5h16v15 M2 20h20 M9 20v-4h6v4 M8 9h2 M14 9h2"/></svg> 住宿</h2><div class="card wrap"><table id="stays"></table></div></section>
 <section class="pane" id="p-bag"><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4z m3 8 3 3 7-7"/></svg> 代辦（會自動記住）</h2><p class="trip-status">已完成 · TDAC、手環處理</p><div class="card" id="todo"></div><h2><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M8 10v7 M16 10v7"/></svg> 泰國 11 天行李清單｜Tomorrowland＋EDC</h2><div class="card" id="pack"></div></section>
 </main>
 <div class="tabs" id="tabs"><button class="on" data-p="sch"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16v15H4z M4 10h16 M8 3v5 M16 3v5"/></svg></span>行程</button><button data-p="lin"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3 M4 13h4v7H4z M16 13h4v7h-4z"/></svg></span>演出表</button><button data-p="fav"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.5 4.5 1 6.3-5.5-3-5.5 3 1-6.3L3 9.6l6.3-.9z"/></svg></span>收藏</button><button data-p="fl"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 13 7-3 6-7 2 1-3 7 6 4-1 2-7-2-4 5-2-1 2-6-5 2z"/></svg></span>航班住宿</button><button data-p="bag"><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M8 10v7 M16 10v7"/></svg></span>行李代辦</button></div>
@@ -400,11 +411,9 @@ var P = [
   "髮圈、面紙、護照防水袋",
   "手機、行動電源、短充電線",
   "#盥洗與其他",
-  "吹風機",
   "牙刷牙膏、洗卸用品、保養品、化妝品",
-  "防蚊液、生理用品",
-  "音響",
-  "太陽眼鏡",
+  "防蚊液、止汗膏、生理用品",
+  "隱形眼鏡、備用眼鏡",
   "個人常用藥、OK 繃、水泡貼",
   "eSIM、充電頭、充電線",
 ];
@@ -416,6 +425,7 @@ function selectPane(){
  const hash=location.hash.slice(1);
  const id=Object.keys(routes).find(k=>routes[k]===hash)||(['stays','flights'].includes(hash)?'fl':'sch');
  const pane=id==='fav'?'lin':id;
+ document.querySelector('.site-header').classList.toggle('hero', id === 'sch');
  document.querySelectorAll('.pane').forEach(n=>n.classList.toggle('on',n.id==='p-'+pane));
  document.querySelectorAll('#tabs button').forEach(n=>n.classList.toggle('on',n.dataset.p===id));
  if(pane==='lin') renderMusic();
