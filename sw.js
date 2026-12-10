@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = `thailand-festival:${scope}:`;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const urls = [
   "index.html",
   "manifest.webmanifest",
@@ -48,6 +48,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   url.search = '';
+  url.hash = '';
   if (request.mode === 'navigate' && (url.href === scope || url.href === appShell)) {
     event.respondWith(withOfflineCopy(request, appShell));
   } else if (urls.includes(url.href)) {
